@@ -1,2755 +1,1606 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plantify – Bring Nature Into Your Space</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-         :root {
-            --green-dark: #1a4d2e;
-            --green-mid: #2d7a4f;
-            --green-light: #4caf7d;
-            --green-pale: #e8f5ee;
-            --green-accent: #3d9970;
-            --cream: #fafaf7;
-            --white: #ffffff;
-            --text-dark: #1c2b1e;
-            --text-mid: #4a5e4d;
-            --text-light: #8a9e8d;
-            --red: #e74c3c;
-            --orange: #e67e22;
-            --star: #f1c40f;
-            --shadow: 0 4px 24px rgba(26, 77, 46, 0.10);
-            --shadow-lg: 0 8px 40px rgba(26, 77, 46, 0.18);
-            --radius: 18px;
-            --radius-sm: 10px;
-        }
-        
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--cream);
-            color: var(--text-dark);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-        /* ====== PAGES ====== */
-        
-        .page {
-            display: none;
-            min-height: 100vh;
-            animation: fadeIn 0.45s ease;
-        }
-        
-        .page.active {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-        /* ====== PAGE 1: SIGNUP ====== */
-        
-        #page-signup {
-            background: linear-gradient(160deg, #1a4d2e 0%, #2d7a4f 55%, #4caf7d 100%);
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        #page-signup::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='60' cy='60' r='50' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='2'/%3E%3C/svg%3E") repeat;
-            opacity: 0.5;
-        }
-        
-        .signup-card {
-            background: rgba(255, 255, 255, 0.96);
-            border-radius: 32px;
-            padding: 48px 44px 40px;
-            width: 420px;
-            max-width: 94vw;
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            z-index: 1;
-        }
-        
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 8px;
-        }
-        
-        .brand-logo .leaf-icon {
-            font-size: 2.4rem;
-        }
-        
-        .brand-logo .brand-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: var(--green-dark);
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-        
-        .brand-tagline {
-            text-align: center;
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin-bottom: 32px;
-            letter-spacing: 0.2px;
-        }
-        
-        .form-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            color: var(--text-dark);
-            margin-bottom: 24px;
-            text-align: center;
-        }
-        
-        .form-group {
-            margin-bottom: 18px;
-        }
-        
-        .form-group label {
-            display: block;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-mid);
-            margin-bottom: 6px;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-        }
-        
-        .form-group input {
-            width: 100%;
-            padding: 13px 16px;
-            border: 1.5px solid #d8e8dc;
-            border-radius: var(--radius-sm);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.97rem;
-            color: var(--text-dark);
-            background: var(--white);
-            transition: border-color 0.2s, box-shadow 0.2s;
-            outline: none;
-        }
-        
-        .form-group input:focus {
-            border-color: var(--green-light);
-            box-shadow: 0 0 0 3px rgba(76, 175, 125, 0.13);
-        }
-        
-        .btn-primary {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, var(--green-mid), var(--green-accent));
-            color: #fff;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            letter-spacing: 0.3px;
-            transition: transform 0.15s, box-shadow 0.2s;
-            margin-top: 6px;
-            box-shadow: 0 4px 16px rgba(45, 122, 79, 0.3);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(45, 122, 79, 0.38);
-        }
-        
-        .btn-primary:active {
-            transform: translateY(0);
-        }
-        
-        .auth-switch {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-        
-        .auth-switch a {
-            color: var(--green-mid);
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        
-        .auth-switch a:hover {
-            text-decoration: underline;
-        }
-        
-        .floating-leaves {
-            position: absolute;
-            pointer-events: none;
-        }
-        
-        .fl {
-            position: absolute;
-            font-size: 2.5rem;
-            opacity: 0.13;
-            animation: floatLeaf 6s ease-in-out infinite;
-        }
-        
-        .fl:nth-child(1) {
-            top: 8%;
-            left: 5%;
-            animation-delay: 0s;
-        }
-        
-        .fl:nth-child(2) {
-            top: 15%;
-            right: 8%;
-            animation-delay: 1.5s;
-            font-size: 3.5rem;
-        }
-        
-        .fl:nth-child(3) {
-            bottom: 12%;
-            left: 10%;
-            animation-delay: 3s;
-            font-size: 2rem;
-        }
-        
-        .fl:nth-child(4) {
-            bottom: 20%;
-            right: 5%;
-            animation-delay: 0.8s;
-            font-size: 4rem;
-        }
-        
-        @keyframes floatLeaf {
-            0%,
-            100% {
-                transform: translateY(0) rotate(0deg)
-            }
-            50% {
-                transform: translateY(-18px) rotate(8deg)
-            }
-        }
-        /* ====== PAGE 2: LOGIN ====== */
-        
-        #page-login {
-            background: linear-gradient(160deg, #1a4d2e 0%, #2d7a4f 55%, #4caf7d 100%);
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        #page-login::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='60' cy='60' r='50' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='2'/%3E%3C/svg%3E") repeat;
-        }
-        /* ====== PAGE 3: HOME (MAIN APP) ====== */
-        
-        #page-app {
-            background: var(--cream);
-            flex-direction: column;
-            overflow: hidden;
-            height: 100vh;
-        }
-        
-        .app-wrapper {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            max-width: 480px;
-            margin: 0 auto;
-            background: var(--white);
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            overflow: hidden;
-        }
-        /* TOP BAR */
-        
-        .top-bar {
-            padding: 16px 20px 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-shrink: 0;
-        }
-        
-        .top-bar .greeting {}
-        
-        .top-bar .greeting h2 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .top-bar .greeting p {
-            font-size: 0.82rem;
-            color: var(--text-light);
-            margin-top: 2px;
-        }
-        
-        .top-bar .cart-btn {
-            position: relative;
-            background: var(--green-pale);
-            border: none;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .cart-badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            background: var(--red);
-            color: #fff;
-            font-size: 0.65rem;
-            font-weight: 700;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        /* SEARCH */
-        
-        .search-bar {
-            padding: 4px 20px 14px;
-            flex-shrink: 0;
-        }
-        
-        .search-input {
-            display: flex;
-            align-items: center;
-            background: var(--cream);
-            border: 1.5px solid #e0ece4;
-            border-radius: 12px;
-            padding: 0 14px;
-            gap: 10px;
-        }
-        
-        .search-input input {
-            flex: 1;
-            border: none;
-            background: transparent;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.93rem;
-            color: var(--text-dark);
-            padding: 12px 0;
-            outline: none;
-        }
-        
-        .search-input .search-icon {
-            color: var(--text-light);
-            font-size: 1rem;
-        }
-        /* BANNER */
-        
-        .banner {
-            margin: 0 20px 16px;
-            background: linear-gradient(120deg, var(--green-dark), var(--green-mid));
-            border-radius: var(--radius);
-            padding: 20px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-        
-        .banner::after {
-            content: '🌿';
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 3.5rem;
-            opacity: 0.35;
-        }
-        
-        .banner h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        
-        .banner a {
-            background: rgba(255, 255, 255, 0.22);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 7px 16px;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-        /* CATEGORY ICONS */
-        
-        .cat-icons {
-            display: flex;
-            justify-content: space-around;
-            padding: 0 20px 14px;
-            flex-shrink: 0;
-        }
-        
-        .cat-icon-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-        }
-        
-        .cat-icon-item .icon-circle {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: var(--green-pale);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            transition: background 0.2s, transform 0.15s;
-        }
-        
-        .cat-icon-item:hover .icon-circle {
-            background: #d0edda;
-            transform: scale(1.08);
-        }
-        
-        .cat-icon-item span {
-            font-size: 0.72rem;
-            color: var(--text-mid);
-            font-weight: 500;
-        }
-        /* SCROLLABLE CONTENT */
-        
-        .app-scroll {
-            flex: 1;
-            overflow-y: auto;
-            padding-bottom: 70px;
-        }
-        
-        .app-scroll::-webkit-scrollbar {
-            width: 3px;
-        }
-        
-        .app-scroll::-webkit-scrollbar-thumb {
-            background: #cde6d4;
-            border-radius: 10px;
-        }
-        /* SECTION */
-        
-        .section {
-            padding: 0 20px 18px;
-        }
-        
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-        
-        .section-header h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .section-header a {
-            font-size: 0.82rem;
-            color: var(--green-mid);
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        /* PLANT CARDS HORIZONTAL */
-        
-        .plants-row {
-            display: flex;
-            gap: 14px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-        }
-        
-        .plants-row::-webkit-scrollbar {
-            display: none;
-        }
-        
-        .plant-card {
-            min-width: 130px;
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 12px;
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            border: 1.5px solid #e8f2eb;
-        }
-        
-        .plant-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow);
-        }
-        
-        .plant-card .plant-img {
-            font-size: 3rem;
-            text-align: center;
-            display: block;
-            margin-bottom: 8px;
-        }
-        
-        .plant-card .plant-name {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .plant-card .plant-price {
-            font-size: 0.82rem;
-            color: var(--green-mid);
-            font-weight: 700;
-            margin-top: 2px;
-        }
-        
-        .plant-card .plant-rating {
-            font-size: 0.72rem;
-            color: var(--text-light);
-            display: flex;
-            align-items: center;
-            gap: 2px;
-        }
-        
-        .star {
-            color: var(--star);
-        }
-        /* BOTTOM NAV */
-        
-        .bottom-nav {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--white);
-            border-top: 1.5px solid #e8f0eb;
-            display: flex;
-            padding: 8px 0 10px;
-            z-index: 100;
-        }
-        
-        .nav-item {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-            cursor: pointer;
-            padding: 4px 0;
-            transition: color 0.2s;
-        }
-        
-        .nav-item .nav-icon {
-            font-size: 1.25rem;
-        }
-        
-        .nav-item .nav-label {
-            font-size: 0.65rem;
-            font-weight: 500;
-            color: var(--text-light);
-        }
-        
-        .nav-item.active .nav-label {
-            color: var(--green-mid);
-            font-weight: 700;
-        }
-        
-        .nav-item.active .nav-icon {
-            filter: drop-shadow(0 0 4px rgba(45, 122, 79, 0.4));
-        }
-        /* ====== SUB PAGES ====== */
-        
-        .sub-page {
-            display: none;
-            position: absolute;
-            inset: 0;
-            background: var(--white);
-            z-index: 50;
-            flex-direction: column;
-            overflow: hidden;
-            animation: slideIn 0.3s ease;
-        }
-        
-        .sub-page.active {
-            display: flex;
-        }
-        
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-            }
-            to {
-                transform: translateX(0);
-            }
-        }
-        
-        .sub-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px 20px;
-            border-bottom: 1.5px solid #e8f0eb;
-            flex-shrink: 0;
-        }
-        
-        .sub-header .back-btn {
-            background: var(--green-pale);
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .sub-header h2 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            flex: 1;
-        }
-        
-        .sub-header .sub-action {
-            background: none;
-            border: none;
-            font-size: 1.3rem;
-            cursor: pointer;
-            color: var(--text-mid);
-        }
-        
-        .sub-scroll {
-            flex: 1;
-            overflow-y: auto;
-            padding: 18px 20px 20px;
-        }
-        
-        .sub-scroll::-webkit-scrollbar {
-            width: 3px;
-        }
-        
-        .sub-scroll::-webkit-scrollbar-thumb {
-            background: #cde6d4;
-            border-radius: 10px;
-        }
-        /* CATEGORIES PAGE */
-        
-        .cat-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-        
-        .cat-card {
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 16px;
-            cursor: pointer;
-            border: 1.5px solid #e8f0eb;
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        .cat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
-        }
-        
-        .cat-card .cat-emoji {
-            font-size: 2.8rem;
-        }
-        
-        .cat-card .cat-name {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            text-align: center;
-        }
-        
-        .cat-card .cat-count {
-            font-size: 0.74rem;
-            color: var(--text-light);
-        }
-        /* WISHLIST */
-        
-        .wishlist-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px 0;
-            border-bottom: 1px solid #f0f5f2;
-        }
-        
-        .wishlist-item .wi-img {
-            font-size: 2.5rem;
-            width: 60px;
-            height: 60px;
-            background: var(--cream);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .wishlist-item .wi-info {
-            flex: 1;
-        }
-        
-        .wishlist-item .wi-name {
-            font-size: 0.93rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .wishlist-item .wi-price {
-            font-size: 0.88rem;
-            color: var(--green-mid);
-            font-weight: 700;
-            margin-top: 3px;
-        }
-        
-        .wi-heart {
-            background: none;
-            border: none;
-            font-size: 1.4rem;
-            cursor: pointer;
-            color: var(--red);
-        }
-        
-        .wi-add {
-            background: var(--green-pale);
-            border: none;
-            border-radius: 8px;
-            padding: 7px 14px;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--green-dark);
-            cursor: pointer;
-        }
-        /* ORDERS */
-        
-        .order-tabs {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 18px;
-            overflow-x: auto;
-        }
-        
-        .order-tabs::-webkit-scrollbar {
-            display: none;
-        }
-        
-        .order-tab {
-            padding: 7px 14px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            background: var(--cream);
-            color: var(--text-mid);
-            border: 1.5px solid #e0ece4;
-            transition: all 0.2s;
-        }
-        
-        .order-tab.active {
-            background: var(--green-dark);
-            color: #fff;
-            border-color: var(--green-dark);
-        }
-        
-        .order-card {
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 14px;
-            margin-bottom: 14px;
-            border: 1.5px solid #e8f0eb;
-        }
-        
-        .order-card-top {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        
-        .order-img {
-            font-size: 2rem;
-            width: 52px;
-            height: 52px;
-            background: var(--white);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .order-info {
-            flex: 1;
-        }
-        
-        .order-no {
-            font-size: 0.72rem;
-            color: var(--text-light);
-            margin-bottom: 3px;
-        }
-        
-        .order-name {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .order-price {
-            font-size: 0.88rem;
-            color: var(--green-mid);
-            font-weight: 700;
-            margin-top: 2px;
-        }
-        
-        .order-status {
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-        
-        .status-delivered {
-            background: #e8f5ee;
-            color: var(--green-mid);
-        }
-        
-        .status-shipped {
-            background: #fff3e0;
-            color: #e67e22;
-        }
-        
-        .status-processing {
-            background: #e3f2fd;
-            color: #1976d2;
-        }
-        
-        .order-date {
-            font-size: 0.74rem;
-            color: var(--text-light);
-            margin-top: 8px;
-        }
-        /* PROFILE */
-        
-        .profile-header-card {
-            background: linear-gradient(120deg, var(--green-dark), var(--green-mid));
-            border-radius: var(--radius);
-            padding: 22px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-        
-        .profile-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-        
-        .profile-name {
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-        
-        .profile-phone {
-            font-size: 0.82rem;
-            opacity: 0.85;
-            margin-top: 2px;
-        }
-        
-        .profile-email {
-            font-size: 0.78rem;
-            opacity: 0.7;
-            margin-top: 2px;
-        }
-        
-        .profile-edit {
-            margin-left: auto;
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            border-radius: 10px;
-            width: 36px;
-            height: 36px;
-            cursor: pointer;
-            font-size: 1rem;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .profile-menu-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px 0;
-            border-bottom: 1px solid #f0f5f2;
-            cursor: pointer;
-            transition: background 0.15s;
-        }
-        
-        .profile-menu-item:hover {
-            background: var(--green-pale);
-            margin: 0 -20px;
-            padding: 14px 20px;
-        }
-        
-        .pmi-icon {
-            width: 36px;
-            height: 36px;
-            background: var(--green-pale);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-        }
-        
-        .pmi-label {
-            flex: 1;
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-        
-        .pmi-arrow {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-        
-        .logout-btn {
-            width: 100%;
-            margin-top: 18px;
-            padding: 14px;
-            background: none;
-            border: 1.5px solid #ffcccc;
-            color: var(--red);
-            border-radius: var(--radius-sm);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .logout-btn:hover {
-            background: #fff5f5;
-        }
-        /* CART PAGE */
-        
-        .cart-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px 0;
-            border-bottom: 1px solid #f0f5f2;
-        }
-        
-        .cart-item-img {
-            font-size: 2.2rem;
-            width: 60px;
-            height: 60px;
-            background: var(--cream);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .cart-item-info {
-            flex: 1;
-        }
-        
-        .cart-item-name {
-            font-size: 0.93rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .cart-item-price {
-            font-size: 0.88rem;
-            color: var(--green-mid);
-            font-weight: 700;
-            margin-top: 3px;
-        }
-        
-        .qty-control {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 8px;
-        }
-        
-        .qty-btn {
-            width: 28px;
-            height: 28px;
-            background: var(--green-pale);
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--green-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .qty-val {
-            font-size: 0.9rem;
-            font-weight: 700;
-            min-width: 20px;
-            text-align: center;
-        }
-        
-        .cart-del {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.1rem;
-            color: #ccc;
-        }
-        
-        .cart-del:hover {
-            color: var(--red);
-        }
-        
-        .coupon-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 12px 14px;
-            margin: 16px 0;
-            border: 1.5px dashed #b5d8c0;
-        }
-        
-        .coupon-row input {
-            flex: 1;
-            border: none;
-            background: transparent;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.9rem;
-            color: var(--text-dark);
-            outline: none;
-        }
-        
-        .coupon-row button {
-            background: var(--green-pale);
-            border: none;
-            border-radius: 8px;
-            padding: 7px 14px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--green-dark);
-            cursor: pointer;
-        }
-        
-        .cart-summary {
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 16px;
-        }
-        
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 0.88rem;
-            color: var(--text-mid);
-        }
-        
-        .summary-row.total {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1.5px solid #e0ece4;
-            margin-bottom: 0;
-        }
-        
-        .summary-row .discount {
-            color: var(--green-mid);
-        }
-        /* PRODUCT DETAIL */
-        
-        .product-img-big {
-            font-size: 7rem;
-            text-align: center;
-            padding: 24px;
-            background: var(--cream);
-            border-radius: var(--radius);
-            margin-bottom: 20px;
-        }
-        
-        .product-dots {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 16px;
-        }
-        
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #cde6d4;
-        }
-        
-        .dot.active {
-            background: var(--green-mid);
-            width: 20px;
-            border-radius: 4px;
-        }
-        
-        .product-name-big {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        
-        .product-price-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        
-        .product-price-big {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-        
-        .product-price-old {
-            font-size: 0.95rem;
-            color: var(--text-light);
-            text-decoration: line-through;
-        }
-        
-        .product-off {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #fff;
-            background: var(--green-light);
-            padding: 3px 9px;
-            border-radius: 6px;
-        }
-        
-        .product-rating-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-        
-        .rating-stars {
-            color: var(--star);
-            font-size: 0.9rem;
-        }
-        
-        .rating-count {
-            font-size: 0.82rem;
-            color: var(--text-light);
-        }
-        
-        .product-tags {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-        
-        .product-tag {
-            background: var(--green-pale);
-            border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--green-dark);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .product-desc {
-            font-size: 0.88rem;
-            color: var(--text-mid);
-            line-height: 1.6;
-            margin-bottom: 18px;
-        }
-        
-        .pot-select-title {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-        }
-        
-        .pot-options {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-        
-        .pot-opt {
-            padding: 8px 16px;
-            border-radius: 10px;
-            border: 1.5px solid #e0ece4;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            color: var(--text-mid);
-            transition: all 0.2s;
-        }
-        
-        .pot-opt.selected {
-            border-color: var(--green-mid);
-            color: var(--green-dark);
-            background: var(--green-pale);
-        }
-        
-        .quantity-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-        
-        .quantity-row .qty-label {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .product-btns {
-            display: flex;
-            gap: 12px;
-        }
-        
-        .btn-add-cart {
-            flex: 1;
-            padding: 15px;
-            background: var(--green-dark);
-            color: #fff;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .btn-add-cart:hover {
-            background: var(--green-mid);
-        }
-        
-        .btn-buy-now {
-            flex: 1;
-            padding: 15px;
-            background: var(--white);
-            color: var(--green-dark);
-            border: 2px solid var(--green-dark);
-            border-radius: var(--radius-sm);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        /* CARE TIPS */
-        
-        .care-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 16px 0;
-            border-bottom: 1px solid #f0f5f2;
-            cursor: pointer;
-        }
-        
-        .care-icon {
-            width: 44px;
-            height: 44px;
-            background: var(--green-pale);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            flex-shrink: 0;
-        }
-        
-        .care-info h4 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 4px;
-        }
-        
-        .care-info p {
-            font-size: 0.82rem;
-            color: var(--text-light);
-            line-height: 1.5;
-        }
-        
-        .care-arrow {
-            margin-left: auto;
-            color: var(--text-light);
-            padding-top: 4px;
-        }
-        /* CHECKOUT */
-        
-        .checkout-section-title {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
-        
-        .address-card {
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 14px;
-            margin-bottom: 18px;
-            border: 1.5px solid #e0ece4;
-        }
-        
-        .address-name {
-            font-size: 0.93rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .address-change {
-            font-size: 0.8rem;
-            color: var(--green-mid);
-            font-weight: 600;
-            cursor: pointer;
-        }
-        
-        .address-details {
-            font-size: 0.82rem;
-            color: var(--text-mid);
-            margin-top: 6px;
-            line-height: 1.5;
-        }
-        
-        .payment-option {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 13px 0;
-            border-bottom: 1px solid #f0f5f2;
-            cursor: pointer;
-        }
-        
-        .pay-icon {
-            font-size: 1.3rem;
-        }
-        
-        .pay-label {
-            flex: 1;
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-        
-        .radio-circle {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid #d0dcd3;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .radio-circle.selected {
-            border-color: var(--green-mid);
-        }
-        
-        .radio-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--green-mid);
-        }
-        
-        .checkout-total {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 0;
-            font-size: 1rem;
-            font-weight: 700;
-            border-top: 1.5px solid #e0ece4;
-            margin-top: 10px;
-        }
-        /* OFFERS */
-        
-        .offer-card {
-            background: linear-gradient(120deg, var(--green-dark), var(--green-accent));
-            border-radius: var(--radius);
-            padding: 20px;
-            color: #fff;
-            margin-bottom: 14px;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        
-        .offer-card::after {
-            content: '🎁';
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 2.8rem;
-            opacity: 0.3;
-        }
-        
-        .offer-card.orange {
-            background: linear-gradient(120deg, #c0392b, #e67e22);
-        }
-        
-        .offer-card.blue {
-            background: linear-gradient(120deg, #1a5276, #2980b9);
-        }
-        
-        .offer-code {
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
-        }
-        
-        .offer-desc {
-            font-size: 0.82rem;
-            opacity: 0.88;
-        }
-        
-        .offer-expiry {
-            font-size: 0.74rem;
-            opacity: 0.7;
-            margin-top: 6px;
-        }
-        /* SEEDS */
-        
-        .seeds-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-        
-        .seed-card {
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 14px;
-            border: 1.5px solid #e8f0eb;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .seed-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
-        }
-        
-        .seed-emoji {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        
-        .seed-name {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            text-align: center;
-        }
-        
-        .seed-price {
-            font-size: 0.82rem;
-            color: var(--green-mid);
-            font-weight: 700;
-            text-align: center;
-            margin-top: 3px;
-        }
-        /* TOAST */
-        
-        .toast {
-            position: fixed;
-            bottom: 90px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: var(--green-dark);
-            color: #fff;
-            padding: 12px 22px;
-            border-radius: 22px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            opacity: 0;
-            transition: all 0.3s;
-            z-index: 9999;
-            pointer-events: none;
-            white-space: nowrap;
-        }
-        
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-        /* POTS */
-        
-        .pots-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-        
-        .pot-card {
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 14px;
-            border: 1.5px solid #e8f0eb;
-            cursor: pointer;
-            text-align: center;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .pot-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
-        }
-        
-        .pot-emoji {
-            font-size: 2.5rem;
-            margin-bottom: 8px;
-        }
-        
-        .pot-name {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        
-        .pot-price {
-            font-size: 0.82rem;
-            color: var(--green-mid);
-            font-weight: 700;
-            margin-top: 3px;
-        }
-        /* BEST SELLERS */
-        
-        .best-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-        
-        .best-card {
-            background: var(--cream);
-            border-radius: var(--radius-sm);
-            padding: 14px;
-            border: 1.5px solid #e8f0eb;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-align: center;
-        }
-        
-        .best-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
-        }
-        
-        .btn-checkout-main {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, var(--green-mid), var(--green-accent));
-            color: #fff;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 18px;
-            box-shadow: 0 4px 16px rgba(45, 122, 79, 0.3);
-            transition: transform 0.15s;
-        }
-        
-        .btn-checkout-main:hover {
-            transform: translateY(-2px);
-        }
-        /* Success modal */
-        
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 9998;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .modal-overlay.show {
-            display: flex;
-        }
-        
-        .modal-box {
-            background: var(--white);
-            border-radius: 24px;
-            padding: 36px 32px;
-            text-align: center;
-            width: 320px;
-            max-width: 90vw;
-            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        
-        @keyframes popIn {
-            from {
-                transform: scale(0.7);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-        
-        .modal-icon {
-            font-size: 3.5rem;
-            margin-bottom: 12px;
-        }
-        
-        .modal-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text-dark);
-        }
-        
-        .modal-desc {
-            font-size: 0.9rem;
-            color: var(--text-mid);
-            margin-bottom: 22px;
-        }
-        
-        .modal-btn {
-            background: var(--green-dark);
-            color: #fff;
-            border: none;
-            border-radius: var(--radius-sm);
-            padding: 13px 28px;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Plantify – Bring Nature Into Your Space</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green-dark: #1a4d2e;
+  --green-main: #2d7a4f;
+  --green-mid: #3da06a;
+  --green-light: #e8f5ed;
+  --green-pale: #f3faf6;
+  --accent: #4CAF50;
+  --gold: #f5a623;
+  --red: #e74c3c;
+  --text-dark: #1a2e1f;
+  --text-mid: #4a6354;
+  --text-light: #8aab96;
+  --white: #ffffff;
+  --bg: #f7faf8;
+  --card: #ffffff;
+  --border: #d4e8da;
+  --shadow: 0 4px 24px rgba(45,122,79,0.10);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --nav-h: 68px;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+ 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+ 
+/* ── PAGES ── */
+.page { display: none; min-height: 100vh; flex-direction: column; }
+.page.active { display: flex; }
+ 
+/* ── SPLASH / CREATE ACCOUNT ── */
+#page-splash {
+  background: linear-gradient(160deg, #0f3322 0%, #1a5c38 45%, #2d8a5a 100%);
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+}
+.splash-leaves {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.leaf {
+  position: absolute;
+  background: rgba(255,255,255,0.06);
+  border-radius: 0 60% 0 60%;
+  animation: float 6s ease-in-out infinite;
+}
+.leaf:nth-child(1){width:180px;height:180px;top:-40px;left:-50px;animation-delay:0s;}
+.leaf:nth-child(2){width:120px;height:120px;top:60px;right:-30px;animation-delay:1s;border-radius:60% 0 60% 0;}
+.leaf:nth-child(3){width:220px;height:220px;bottom:-60px;left:-60px;animation-delay:2s;opacity:.04;}
+.leaf:nth-child(4){width:100px;height:100px;bottom:100px;right:20px;animation-delay:3s;border-radius:60% 0 60% 0;}
+.leaf:nth-child(5){width:80px;height:80px;top:40%;left:10%;animation-delay:1.5s;opacity:.08;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(4deg);}}
+ 
+.splash-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 40px 32px;
+  animation: fadeUp .8s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+ 
+.logo-icon {
+  width: 80px; height: 80px; background: rgba(255,255,255,0.15);
+  border-radius: 24px; display: flex; align-items: center; justify-content: center;
+  font-size: 40px; margin-bottom: 8px;
+  backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+}
+.splash-title {
+  font-family: var(--font-display); font-size: 48px; color: #fff; letter-spacing: -1px;
+}
+.splash-sub { font-size: 16px; color: rgba(255,255,255,0.7); letter-spacing: .5px; margin-bottom: 40px; }
+ 
+.splash-form {
+  width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 14px;
+}
+.inp-wrap { position: relative; }
+.inp-wrap .inp-icon {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 18px; color: rgba(255,255,255,0.5);
+}
+.inp {
+  width: 100%; padding: 15px 16px 15px 46px;
+  background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 12px; color: #fff; font-size: 15px; font-family: var(--font-body);
+  outline: none; transition: border-color .2s, background .2s;
+  backdrop-filter: blur(6px);
+}
+.inp::placeholder { color: rgba(255,255,255,0.45); }
+.inp:focus { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.18); }
+ 
+.btn-primary {
+  background: #fff; color: var(--green-dark); border: none; cursor: pointer;
+  padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600;
+  font-family: var(--font-body); transition: transform .15s, box-shadow .15s;
+  letter-spacing: .3px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.btn-primary:active { transform: scale(0.98); }
+ 
+.btn-outline-white {
+  background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4);
+  padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 500;
+  font-family: var(--font-body); cursor: pointer; transition: background .2s;
+}
+.btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+ 
+.splash-login-link {
+  color: rgba(255,255,255,0.65); font-size: 14px; margin-top: 8px; text-align: center;
+}
+.splash-login-link span { color: #fff; font-weight: 600; cursor: pointer; text-decoration: underline; }
+ 
+/* ── LOGIN PAGE ── */
+#page-login {
+  background: linear-gradient(160deg, #0f3322 0%, #1a5c38 55%, #2d8a5a 100%);
+  align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+#page-login .splash-leaves { opacity: .7; }
+.login-card {
+  position: relative; z-index: 2;
+  background: #fff; border-radius: 28px; padding: 36px 32px;
+  width: 90%; max-width: 380px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  animation: fadeUp .7s ease both;
+}
+.login-logo { text-align: center; margin-bottom: 24px; }
+.login-logo .llogo-icon { font-size: 36px; }
+.login-logo h2 { font-family: var(--font-display); font-size: 28px; color: var(--green-dark); }
+.login-logo p { color: var(--text-mid); font-size: 14px; }
+.login-form { display: flex; flex-direction: column; gap: 14px; }
+.login-inp-wrap { position: relative; }
+.login-inp-wrap .linp-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 17px; color: var(--text-light);
+}
+.linp {
+  width: 100%; padding: 14px 14px 14px 44px;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  font-size: 15px; font-family: var(--font-body); outline: none; color: var(--text-dark);
+  transition: border-color .2s;
+}
+.linp:focus { border-color: var(--green-main); }
+.linp::placeholder { color: var(--text-light); }
+.login-btn {
+  background: var(--green-main); color: #fff; border: none; cursor: pointer;
+  padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 600;
+  font-family: var(--font-body); transition: background .2s, transform .15s;
+  margin-top: 4px;
+}
+.login-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+.login-divider { text-align: center; color: var(--text-light); font-size: 13px; position: relative; margin: 4px 0; }
+.login-divider::before, .login-divider::after {
+  content:''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--border);
+}
+.login-divider::before { left: 0; } .login-divider::after { right: 0; }
+.login-back { text-align: center; font-size: 14px; color: var(--text-mid); margin-top: 4px; }
+.login-back span { color: var(--green-main); font-weight: 600; cursor: pointer; }
+.login-forgot { text-align: right; font-size: 13px; color: var(--green-main); cursor: pointer; font-weight: 500; }
+ 
+/* ── MAIN APP SHELL ── */
+#page-app {
+  background: var(--bg);
+  padding-bottom: var(--nav-h);
+  flex-direction: column;
+}
+.app-section { display: none; flex-direction: column; flex: 1; overflow-y: auto; }
+.app-section.active { display: flex; }
+ 
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h);
+  background: var(--white); border-top: 1px solid var(--border);
+  display: flex; align-items: stretch;
+  box-shadow: 0 -4px 20px rgba(45,122,79,0.10);
+  z-index: 100;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; cursor: pointer; transition: color .2s; color: var(--text-light);
+  font-size: 11px; font-weight: 500; position: relative; padding: 8px 0;
+}
+.nav-item.active { color: var(--green-main); }
+.nav-item .nav-icon { font-size: 20px; line-height: 1; }
+.nav-item .nav-dot {
+  position: absolute; top: 8px; right: calc(50% - 14px);
+  width: 8px; height: 8px; background: var(--red); border-radius: 50%; display: none;
+}
+.nav-item.has-badge .nav-dot { display: block; }
+ 
+/* ── SECTION HEADERS ── */
+.sec-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px 8px;
+}
+.sec-header h2 { font-size: 18px; font-weight: 600; }
+.sec-header a { color: var(--green-main); font-size: 13px; font-weight: 500; cursor: pointer; }
+ 
+/* ── HOME ── */
+#sec-home { background: var(--bg); }
+.home-top {
+  background: linear-gradient(135deg, #1a4d2e, #2d7a4f);
+  padding: 50px 20px 28px; border-radius: 0 0 28px 28px;
+  position: relative; overflow: hidden;
+}
+.home-top::after {
+  content:''; position: absolute; bottom: -30px; right: -30px;
+  width: 150px; height: 150px; background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.home-greeting h1 { font-family: var(--font-display); color: #fff; font-size: 26px; line-height: 1.2; }
+.home-greeting p { color: rgba(255,255,255,.65); font-size: 14px; margin-top: 3px; }
+.home-icons { display: flex; gap: 12px; margin-top: 2px; }
+.home-icon-btn {
+  width: 40px; height: 40px; background: rgba(255,255,255,0.15);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; cursor: pointer; backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.2); transition: background .2s; position: relative;
+}
+.home-icon-btn:hover { background: rgba(255,255,255,0.25); }
+.badge-count {
+  position: absolute; top: -6px; right: -6px;
+  width: 18px; height: 18px; background: var(--red);
+  border-radius: 50%; font-size: 10px; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+  border: 2px solid var(--green-main);
+}
+.home-top-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+ 
+.search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.15); border-radius: 12px; padding: 11px 14px;
+  border: 1.5px solid rgba(255,255,255,0.2); backdrop-filter: blur(6px); cursor: pointer;
+}
+.search-bar span { color: rgba(255,255,255,0.55); font-size: 14px; }
+.search-bar .s-icon { font-size: 18px; }
+ 
+.hero-banner {
+  margin: 20px 20px 0;
+  background: linear-gradient(120deg, var(--green-dark), var(--green-mid));
+  border-radius: 20px; padding: 22px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.hero-banner::after {
+  content:'🌿'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%) rotate(20deg);
+  font-size: 60px; opacity: .25;
+}
+.hero-text h3 { color: #fff; font-family: var(--font-display); font-size: 22px; line-height: 1.2; }
+.hero-text a {
+  display: inline-block; margin-top: 10px; color: #fff; font-size: 13px; font-weight: 600;
+  border-bottom: 1.5px solid rgba(255,255,255,0.5); text-decoration: none;
+}
+ 
+.quick-cats {
+  display: flex; gap: 8px; padding: 16px 20px; overflow-x: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.quick-cats::-webkit-scrollbar { display: none; }
+.qcat {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-width: 64px; cursor: pointer;
+  padding: 12px 8px; background: var(--white); border-radius: 14px;
+  border: 1.5px solid var(--border); transition: all .2s; flex-shrink: 0;
+}
+.qcat:hover { border-color: var(--green-main); background: var(--green-pale); }
+.qcat .qcat-icon { font-size: 24px; }
+.qcat span { font-size: 11px; font-weight: 500; color: var(--text-mid); text-align: center; }
+ 
+.plant-scroll {
+  display: flex; gap: 14px; padding: 8px 20px 16px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.plant-scroll::-webkit-scrollbar { display: none; }
+.plant-card {
+  background: var(--white); border-radius: 16px; padding: 14px;
+  min-width: 150px; flex-shrink: 0; cursor: pointer;
+  border: 1.5px solid var(--border); transition: all .25s;
+  box-shadow: 0 2px 10px rgba(45,122,79,0.06);
+}
+.plant-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--green-mid); }
+.plant-card img, .plant-card .plant-emoji {
+  width: 100%; height: 110px; object-fit: contain;
+  display: flex; align-items: center; justify-content: center; font-size: 60px;
+  background: var(--green-pale); border-radius: 10px; margin-bottom: 10px;
+}
+.plant-name { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+.plant-rating { font-size: 12px; color: var(--gold); margin: 3px 0; }
+.plant-price { font-size: 14px; font-weight: 700; color: var(--green-dark); }
+ 
+.bestsellers-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 8px 20px 20px;
+}
+.bs-card {
+  background: var(--white); border-radius: 16px; padding: 14px;
+  cursor: pointer; border: 1.5px solid var(--border); transition: all .25s;
+}
+.bs-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.bs-card .bs-emoji { font-size: 48px; text-align: center; background: var(--green-pale); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+.bs-card .bs-name { font-size: 13px; font-weight: 600; }
+.bs-card .bs-price { font-size: 14px; font-weight: 700; color: var(--green-dark); margin-top: 2px; }
+.bs-card .bs-rating { font-size: 11px; color: var(--gold); }
+ 
+/* ── CATEGORIES ── */
+#sec-categories { padding-bottom: 20px; }
+.cat-header {
+  background: linear-gradient(135deg, #1a4d2e, #2d7a4f);
+  padding: 50px 20px 20px; border-radius: 0 0 24px 24px; margin-bottom: 16px;
+}
+.cat-header-row { display: flex; align-items: center; justify-content: space-between; }
+.cat-header h1 { font-family: var(--font-display); color: #fff; font-size: 24px; }
+.cat-header .icon-btn { background: rgba(255,255,255,0.15); border-radius: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 20px; }
+.cat-tile {
+  background: var(--white); border-radius: 18px; padding: 20px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  cursor: pointer; border: 1.5px solid var(--border); transition: all .25s;
+}
+.cat-tile:hover { background: var(--green-pale); border-color: var(--green-main); transform: translateY(-2px); }
+.cat-tile .ct-emoji { font-size: 44px; }
+.cat-tile .ct-name { font-size: 14px; font-weight: 600; text-align: center; }
+.cat-tile .ct-count { font-size: 12px; color: var(--text-light); }
+ 
+/* ── PRODUCT DETAIL ── */
+#sec-product { background: var(--white); }
+.prod-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 50px 20px 14px;
+}
+.back-btn { font-size: 22px; cursor: pointer; color: var(--text-dark); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+.back-btn:hover { background: var(--green-pale); }
+.prod-image-area {
+  background: var(--green-pale); margin: 0 20px; border-radius: 24px;
+  height: 260px; display: flex; align-items: center; justify-content: center; font-size: 130px;
+  position: relative;
+}
+.prod-image-dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+.prod-image-dots span { width: 8px; height: 8px; background: var(--border); border-radius: 50%; }
+.prod-image-dots span.active { background: var(--green-main); width: 20px; border-radius: 4px; }
+ 
+.prod-info { padding: 20px; }
+.prod-title { font-family: var(--font-display); font-size: 26px; color: var(--text-dark); }
+.prod-price-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.prod-price { font-size: 24px; font-weight: 700; color: var(--green-dark); }
+.prod-mrp { font-size: 16px; color: var(--text-light); text-decoration: line-through; }
+.prod-off { background: #e8f5e9; color: #2d7a4f; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.prod-rating { font-size: 14px; color: var(--gold); }
+.prod-rating span { color: var(--text-mid); font-size: 13px; }
+.prod-desc { color: var(--text-mid); font-size: 14px; line-height: 1.6; margin: 10px 0; }
+.prod-badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.prod-badge { display: flex; align-items: center; gap: 5px; background: var(--green-pale); border: 1px solid var(--border); border-radius: 20px; padding: 6px 12px; font-size: 12px; color: var(--text-mid); font-weight: 500; }
+.prod-pot-label { font-size: 15px; font-weight: 600; margin: 14px 0 8px; }
+.pot-options { display: flex; gap: 10px; }
+.pot-opt {
+  padding: 8px 16px; border-radius: 10px; border: 2px solid var(--border);
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: all .2s;
+  background: var(--white);
+}
+.pot-opt.selected { border-color: var(--green-main); background: var(--green-pale); color: var(--green-dark); }
+.qty-row { display: flex; align-items: center; gap: 16px; margin: 14px 0; }
+.qty-row label { font-size: 15px; font-weight: 600; }
+.qty-ctrl { display: flex; align-items: center; gap: 12px; }
+.qty-btn {
+  width: 34px; height: 34px; background: var(--green-pale); border-radius: 8px;
+  border: 1.5px solid var(--border); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s; font-weight: 700; color: var(--green-dark);
+}
+.qty-btn:hover { background: var(--green-light); }
+.qty-num { font-size: 16px; font-weight: 700; min-width: 24px; text-align: center; }
+.prod-actions { display: flex; flex-direction: column; gap: 10px; padding: 0 20px 20px; }
+.btn-green {
+  background: var(--green-main); color: #fff; border: none; cursor: pointer;
+  padding: 16px; border-radius: 14px; font-size: 16px; font-weight: 600;
+  font-family: var(--font-body); transition: background .2s, transform .15s;
+  width: 100%;
+}
+.btn-green:hover { background: var(--green-dark); }
+.btn-outline-green {
+  background: transparent; color: var(--green-main); border: 2px solid var(--green-main);
+  cursor: pointer; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600;
+  font-family: var(--font-body); transition: all .2s; width: 100%;
+}
+.btn-outline-green:hover { background: var(--green-pale); }
+ 
+/* ── WISHLIST ── */
+#sec-wishlist { padding-bottom: 20px; }
+.wl-header {
+  background: linear-gradient(135deg, #1a4d2e, #2d7a4f);
+  padding: 50px 20px 20px; margin-bottom: 12px;
+  border-radius: 0 0 24px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.wl-header h1 { font-family: var(--font-display); color: #fff; font-size: 24px; }
+.wl-item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--white); border-radius: 16px; padding: 14px 16px;
+  margin: 0 16px 10px; border: 1.5px solid var(--border); cursor: pointer;
+  transition: all .2s;
+}
+.wl-item:hover { border-color: var(--green-mid); transform: translateX(2px); }
+.wl-emoji { font-size: 44px; background: var(--green-pale); border-radius: 12px; padding: 8px; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.wl-info { flex: 1; }
+.wl-name { font-size: 15px; font-weight: 600; }
+.wl-price { font-size: 16px; font-weight: 700; color: var(--green-dark); margin-top: 3px; }
+.wl-heart { font-size: 22px; cursor: pointer; }
+ 
+/* ── CART ── */
+#sec-cart { padding-bottom: 20px; }
+.cart-header {
+  background: var(--white); padding: 50px 20px 16px;
+  border-bottom: 1px solid var(--border); margin-bottom: 6px;
+}
+.cart-header h1 { font-family: var(--font-display); font-size: 24px; }
+.cart-header p { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+.cart-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white); margin: 0 16px 10px; padding: 14px;
+  border-radius: 16px; border: 1.5px solid var(--border); transition: all .2s;
+}
+.ci-emoji { font-size: 36px; background: var(--green-pale); border-radius: 10px; padding: 8px; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ci-info { flex: 1; }
+.ci-name { font-size: 14px; font-weight: 600; }
+.ci-price { font-size: 15px; font-weight: 700; color: var(--green-dark); margin-top: 2px; }
+.ci-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.ci-qty-btn { width: 28px; height: 28px; background: var(--green-pale); border-radius: 6px; border: 1.5px solid var(--border); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--green-dark); }
+.ci-qty-num { font-size: 14px; font-weight: 700; min-width: 16px; text-align: center; }
+.ci-delete { font-size: 18px; cursor: pointer; color: var(--text-light); padding: 4px; }
+.ci-delete:hover { color: var(--red); }
+ 
+.coupon-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--white); margin: 0 16px 10px; padding: 14px 16px;
+  border-radius: 14px; border: 1.5px dashed var(--green-mid); cursor: pointer;
+}
+.coupon-row span { font-size: 14px; font-weight: 500; color: var(--green-main); }
+ 
+.cart-summary {
+  background: var(--white); margin: 0 16px; border-radius: 16px; padding: 16px;
+  border: 1.5px solid var(--border);
+}
+.cs-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 14px; color: var(--text-mid); }
+.cs-row.total { font-size: 16px; font-weight: 700; color: var(--text-dark); border-top: 1.5px solid var(--border); padding-top: 12px; margin-top: 4px; }
+.cs-row .cs-discount { color: var(--red); font-weight: 600; }
+.cart-checkout-btn { margin: 14px 16px 0; }
+ 
+/* ── ORDERS ── */
+#sec-orders { padding-bottom: 20px; }
+.orders-header {
+  background: linear-gradient(135deg, #1a4d2e, #2d7a4f);
+  padding: 50px 20px 20px; margin-bottom: 12px; border-radius: 0 0 24px 24px;
+}
+.orders-header h1 { font-family: var(--font-display); color: #fff; font-size: 24px; }
+.order-tabs { display: flex; gap: 0; background: var(--white); margin: 0 16px 14px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border); }
+.order-tab { flex: 1; padding: 10px 6px; text-align: center; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--text-mid); transition: all .2s; }
+.order-tab.active { background: var(--green-main); color: #fff; }
+.order-card {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white); margin: 0 16px 10px; padding: 14px;
+  border-radius: 16px; border: 1.5px solid var(--border); cursor: pointer; transition: all .2s;
+}
+.order-card:hover { border-color: var(--green-mid); }
+.oc-emoji { font-size: 36px; background: var(--green-pale); border-radius: 10px; padding: 8px; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.oc-info { flex: 1; }
+.oc-id { font-size: 12px; color: var(--text-light); margin-bottom: 2px; }
+.oc-name { font-size: 14px; font-weight: 600; }
+.oc-price { font-size: 14px; font-weight: 700; color: var(--green-dark); }
+.oc-date { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+.oc-status { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+.status-delivered { background: #e8f5e9; color: #2d7a4f; }
+.status-shipped { background: #e3f2fd; color: #1565c0; }
+.status-processing { background: #fff3e0; color: #e65100; }
+ 
+/* ── CHECKOUT ── */
+#sec-checkout { padding-bottom: 20px; background: var(--bg); }
+.checkout-header {
+  background: var(--white); padding: 50px 20px 16px;
+  border-bottom: 1px solid var(--border); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.checkout-header h1 { font-family: var(--font-display); font-size: 24px; }
+.checkout-section { background: var(--white); margin: 0 16px 12px; border-radius: 16px; padding: 16px; border: 1.5px solid var(--border); }
+.checkout-section h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--text-dark); }
+.addr-name { font-size: 15px; font-weight: 600; }
+.addr-text { font-size: 13px; color: var(--text-mid); line-height: 1.5; margin-top: 3px; }
+.change-btn { color: var(--green-main); font-size: 13px; font-weight: 600; cursor: pointer; }
+.addr-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.payment-opt {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.payment-opt:last-child { border-bottom: none; }
+.pay-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pay-radio.selected { border-color: var(--green-main); }
+.pay-radio.selected::after { content:''; width: 10px; height: 10px; background: var(--green-main); border-radius: 50%; }
+.pay-icon { font-size: 22px; }
+.pay-name { font-size: 14px; font-weight: 500; }
+.place-order-btn { margin: 0 16px; }
+ 
+/* ── PLANT CARE ── */
+#sec-care { padding-bottom: 20px; }
+.care-header {
+  background: linear-gradient(135deg, #1a4d2e, #2d7a4f);
+  padding: 50px 20px 20px; margin-bottom: 12px; border-radius: 0 0 24px 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.care-header h1 { font-family: var(--font-display); color: #fff; font-size: 24px; }
+.care-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--white); margin: 0 16px 10px; padding: 16px;
+  border-radius: 16px; border: 1.5px solid var(--border); cursor: pointer; transition: all .2s;
+}
+.care-item:hover { border-color: var(--green-mid); background: var(--green-pale); }
+.ci-left { display: flex; align-items: center; gap: 14px; }
+.ci-ic { width: 46px; height: 46px; border-radius: 12px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 24px; border: 1.5px solid var(--border); }
+.ci-text h4 { font-size: 15px; font-weight: 600; }
+.ci-text p { font-size: 13px; color: var(--text-mid); margin-top: 2px; line-height: 1.4; }
+.ci-arrow { color: var(--text-light); font-size: 18px; }
+ 
+/* ── PROFILE ── */
+#sec-profile { padding-bottom: 20px; }
+.profile-top {
+  background: linear-gradient(135deg, #1a4d2e, #2d7a4f);
+  padding: 50px 20px 28px; border-radius: 0 0 28px 28px; margin-bottom: 16px;
+}
+.profile-avatar { display: flex; align-items: center; gap: 14px; }
+.avatar-circle {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+  flex-shrink: 0;
+}
+.profile-name { color: #fff; font-family: var(--font-display); font-size: 20px; }
+.profile-email { color: rgba(255,255,255,.65); font-size: 13px; margin-top: 2px; }
+.profile-phone { color: rgba(255,255,255,.65); font-size: 13px; }
+.edit-btn {
+  margin-left: auto; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+  color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 14px; cursor: pointer;
+}
+.profile-menu-item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--white); margin: 0 16px 10px; padding: 16px;
+  border-radius: 14px; border: 1.5px solid var(--border); cursor: pointer; transition: all .2s;
+}
+.profile-menu-item:hover { border-color: var(--green-mid); background: var(--green-pale); }
+.pm-icon { font-size: 22px; width: 38px; height: 38px; background: var(--green-pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--border); flex-shrink: 0; }
+.pm-label { flex: 1; font-size: 15px; font-weight: 500; }
+.pm-arrow { color: var(--text-light); font-size: 16px; }
+.logout-item { color: var(--red) !important; }
+.logout-item .pm-label { color: var(--red); }
+ 
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: calc(var(--nav-h) + 16px); left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--green-dark); color: #fff; padding: 12px 24px; border-radius: 30px;
+  font-size: 14px; font-weight: 500; opacity: 0; transition: all .3s; z-index: 999;
+  white-space: nowrap; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+ 
+/* ── OFFERS PAGE ── */
+#sec-offers { padding-bottom: 20px; }
+.offers-header {
+  background: linear-gradient(135deg, #b05c00, #e07a1a);
+  padding: 50px 20px 20px; margin-bottom: 12px; border-radius: 0 0 24px 24px;
+}
+.offers-header h1 { font-family: var(--font-display); color: #fff; font-size: 24px; }
+.offer-card {
+  background: var(--white); margin: 0 16px 12px; border-radius: 18px; overflow: hidden;
+  border: 1.5px solid var(--border); cursor: pointer; transition: all .25s;
+}
+.offer-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.offer-banner { padding: 20px; background: linear-gradient(120deg, #e8f5e9, #f0faf4); display: flex; align-items: center; gap: 16px; }
+.offer-pct { font-size: 36px; font-weight: 800; color: var(--green-dark); line-height: 1; }
+.offer-pct span { font-size: 18px; }
+.offer-info h4 { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+.offer-info p { font-size: 13px; color: var(--text-mid); margin-top: 3px; }
+.offer-code-row { padding: 12px 20px; background: var(--green-pale); display: flex; align-items: center; justify-content: space-between; }
+.offer-code { font-family: monospace; font-size: 16px; font-weight: 700; color: var(--green-dark); letter-spacing: 2px; }
+.copy-btn { color: var(--green-main); font-size: 13px; font-weight: 600; cursor: pointer; }
+ 
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200;
+  display: none; align-items: flex-end; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-sheet {
+  background: var(--white); border-radius: 28px 28px 0 0; padding: 24px 20px 32px;
+  width: 100%; max-width: 480px; animation: slideUp .3s ease;
+}
+@keyframes slideUp { from{transform:translateY(100%);} to{transform:translateY(0);} }
+.modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 20px; }
+.modal-title { font-family: var(--font-display); font-size: 22px; margin-bottom: 16px; }
+ 
+/* Scrollable content containers */
+.scrollable { overflow-y: auto; flex: 1; }
+ 
+/* Empty states */
+.empty-state { text-align: center; padding: 60px 30px; color: var(--text-mid); }
+.empty-state .empty-icon { font-size: 64px; margin-bottom: 16px; }
+.empty-state h3 { font-size: 18px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+.empty-state p { font-size: 14px; line-height: 1.5; }
+ 
+/* Pots section in home */
+.section-label { font-size: 16px; font-weight: 700; padding: 0 20px; margin-bottom: 4px; }
+ 
+/* Responsive max-width centering */
+@media (min-width: 480px) {
+  .bottom-nav { max-width: 480px; left: 50%; transform: translateX(-50%); border-radius: 24px 24px 0 0; }
+  #page-app { max-width: 480px; margin: 0 auto; }
+  #page-login, #page-splash { max-width: 480px; margin: 0 auto; }
+}
+</style>
 </head>
-
 <body>
-
-    <!-- FLOATING LEAVES -->
-    <div class="floating-leaves">
-        <span class="fl">🌿</span>
-        <span class="fl">🍃</span>
-        <span class="fl">🌱</span>
-        <span class="fl">🌾</span>
+ 
+<!-- ══════════════════════════════════════
+     PAGE 1: CREATE ACCOUNT (SPLASH)
+══════════════════════════════════════ -->
+<div class="page active" id="page-splash">
+  <div class="splash-leaves">
+    <div class="leaf"></div><div class="leaf"></div>
+    <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+  </div>
+  <div class="splash-content">
+    <div class="logo-icon">🌿</div>
+    <div class="splash-title">Plantify</div>
+    <div class="splash-sub">Bring Nature Into Your Space</div>
+    <div class="splash-form">
+      <div class="inp-wrap">
+        <span class="inp-icon">👤</span>
+        <input class="inp" type="text" placeholder="Full Name" id="reg-name"/>
+      </div>
+      <div class="inp-wrap">
+        <span class="inp-icon">✉️</span>
+        <input class="inp" type="email" placeholder="Email Address" id="reg-email"/>
+      </div>
+      <div class="inp-wrap">
+        <span class="inp-icon">📱</span>
+        <input class="inp" type="tel" placeholder="Phone Number" id="reg-phone"/>
+      </div>
+      <div class="inp-wrap">
+        <span class="inp-icon">🔒</span>
+        <input class="inp" type="password" placeholder="Create Password" id="reg-pass"/>
+      </div>
+      <button class="btn-primary" onclick="doRegister()">Create Account 🌱</button>
+      <button class="btn-outline-white" onclick="goLogin()">Already have an account? Login</button>
     </div>
-
-    <!-- ========== PAGE 1: SIGNUP ========== -->
-    <div id="page-signup" class="page active">
-        <div class="signup-card">
-            <div class="brand-logo">
-                <span class="leaf-icon">🌿</span>
-                <span class="brand-name">Plantify</span>
-            </div>
-            <p class="brand-tagline">Bring Nature Into Your Space</p>
-            <h2 class="form-title">Create Account</h2>
-            <div class="form-group">
-                <label>Full Name</label>
-                <input type="text" id="signup-name" placeholder="John Doe">
-            </div>
-            <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" id="signup-email" placeholder="john@example.com">
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" id="signup-phone" placeholder="+91 98765 43210">
-            </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="signup-pass" placeholder="••••••••">
-            </div>
-            <button class="btn-primary" onclick="goToLogin()">Create Account 🌱</button>
-            <p class="auth-switch">Already have an account? <a onclick="goToLogin()">Login</a></p>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     PAGE 2: LOGIN
+══════════════════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="splash-leaves" style="opacity:.5">
+    <div class="leaf"></div><div class="leaf"></div>
+    <div class="leaf"></div><div class="leaf"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="llogo-icon">🌿</div>
+      <h2>Plantify</h2>
+      <p>Welcome back, Green Lover!</p>
+    </div>
+    <div class="login-form">
+      <div class="login-inp-wrap">
+        <span class="linp-icon">✉️</span>
+        <input class="linp" type="email" placeholder="Email Address" id="login-email"/>
+      </div>
+      <div class="login-inp-wrap">
+        <span class="linp-icon">🔒</span>
+        <input class="linp" type="password" placeholder="Password" id="login-pass"/>
+      </div>
+      <div class="login-forgot">Forgot Password?</div>
+      <button class="login-btn" onclick="doLogin()">Login to Plantify 🌿</button>
+      <div class="login-divider">or</div>
+      <div class="login-back">New here? <span onclick="goRegister()">Create Account</span></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     PAGE 3: MAIN APP
+══════════════════════════════════════ -->
+<div class="page" id="page-app">
+ 
+  <!-- ── HOME SECTION ── -->
+  <div class="app-section active scrollable" id="sec-home">
+    <div class="home-top">
+      <div class="home-top-row">
+        <div class="home-greeting">
+          <h1>Hello, Green Lover! 🌿</h1>
+          <p>What are you looking for today?</p>
         </div>
-    </div>
-
-    <!-- ========== PAGE 2: LOGIN ========== -->
-    <div id="page-login" class="page">
-        <div class="signup-card">
-            <div class="brand-logo">
-                <span class="leaf-icon">🌿</span>
-                <span class="brand-name">Plantify</span>
-            </div>
-            <p class="brand-tagline">Welcome back, Green Lover!</p>
-            <h2 class="form-title">Login</h2>
-            <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" id="login-email" placeholder="john@example.com" value="john@example.com">
-            </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="login-pass" placeholder="••••••••" value="password">
-            </div>
-            <button class="btn-primary" onclick="goToApp()">Login & Explore 🌿</button>
-            <p class="auth-switch">Don't have an account? <a onclick="goToSignup()">Sign Up</a></p>
+        <div class="home-icons">
+          <div class="home-icon-btn" onclick="navTo('cart')">
+            🛒<span class="badge-count" id="cart-badge">3</span>
+          </div>
         </div>
+      </div>
+      <div class="search-bar" onclick="showToast('🔍 Search coming soon!')">
+        <span class="s-icon">🔍</span>
+        <span>Search for plants...</span>
+      </div>
     </div>
-
-    <!-- ========== PAGE 3: MAIN APP ========== -->
-    <div id="page-app" class="page">
-        <div class="app-wrapper" id="app-wrapper">
-
-            <!-- HOME SCREEN -->
-            <div id="screen-home" style="display:flex; flex-direction:column; height:100%; overflow:hidden;">
-                <div class="top-bar">
-                    <div class="greeting">
-                        <h2>Hello, Green Lover! 🌿</h2>
-                        <p>What are you looking for today?</p>
-                    </div>
-                    <button class="cart-btn" onclick="openSub('sub-cart')">
-          🛒
-          <span class="cart-badge" id="cart-badge">3</span>
-        </button>
-                </div>
-                <div class="search-bar">
-                    <div class="search-input">
-                        <span class="search-icon">🔍</span>
-                        <input type="text" placeholder="Search for plants...">
-                        <span style="font-size:1rem;cursor:pointer;">📷</span>
-                    </div>
-                </div>
-                <div class="app-scroll" id="home-scroll">
-                    <div class="banner">
-                        <div>
-                            <h3>Green is<br>Good for You</h3>
-                            <a onclick="openSub('sub-categories')">Explore Now →</a>
-                        </div>
-                    </div>
-                    <div class="cat-icons">
-                        <div class="cat-icon-item" onclick="openSub('sub-allplants')">
-                            <div class="icon-circle">🪴</div>
-                            <span>Plants</span>
-                        </div>
-                        <div class="cat-icon-item" onclick="openSub('sub-pots')">
-                            <div class="icon-circle">🏺</div>
-                            <span>Pots</span>
-                        </div>
-                        <div class="cat-icon-item" onclick="openSub('sub-care')">
-                            <div class="icon-circle">🌱</div>
-                            <span>Care</span>
-                        </div>
-                        <div class="cat-icon-item" onclick="openSub('sub-seeds')">
-                            <div class="icon-circle">🌾</div>
-                            <span>Seeds</span>
-                        </div>
-                        <div class="cat-icon-item" onclick="openSub('sub-offers')">
-                            <div class="icon-circle">🏷️</div>
-                            <span>Offers</span>
-                        </div>
-                    </div>
-                    <div class="section">
-                        <div class="section-header">
-                            <h3>Popular Plants</h3>
-                            <a onclick="openSub('sub-allplants')">View All</a>
-                        </div>
-                        <div class="plants-row">
-                            <div class="plant-card" onclick="openProduct('monstera')">
-                                <span class="plant-img">🌿</span>
-                                <div class="plant-name">Monstera</div>
-                                <div class="plant-price">₹799</div>
-                                <div class="plant-rating"><span class="star">★</span>4.8</div>
-                            </div>
-                            <div class="plant-card" onclick="openProduct('snake')">
-                                <span class="plant-img">🪴</span>
-                                <div class="plant-name">Snake Plant</div>
-                                <div class="plant-price">₹499</div>
-                                <div class="plant-rating"><span class="star">★</span>4.6</div>
-                            </div>
-                            <div class="plant-card" onclick="openProduct('peace')">
-                                <span class="plant-img">🌸</span>
-                                <div class="plant-name">Peace Lily</div>
-                                <div class="plant-price">₹549</div>
-                                <div class="plant-rating"><span class="star">★</span>4.7</div>
-                            </div>
-                            <div class="plant-card" onclick="openProduct('aloe')">
-                                <span class="plant-img">🌵</span>
-                                <div class="plant-name">Aloe Vera</div>
-                                <div class="plant-price">₹399</div>
-                                <div class="plant-rating"><span class="star">★</span>4.5</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="section">
-                        <div class="section-header">
-                            <h3>Best Sellers</h3>
-                            <a onclick="openSub('sub-allplants')">View All</a>
-                        </div>
-                        <div class="best-grid">
-                            <div class="best-card" onclick="openProduct('fiddle')">
-                                <div style="font-size:2.5rem;margin-bottom:8px;">🌳</div>
-                                <div style="font-size:0.88rem;font-weight:600;">Fiddle Leaf Fig</div>
-                                <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹1,299</div>
-                                <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px;"><span class="star">★</span>4.9</div>
-                            </div>
-                            <div class="best-card" onclick="openProduct('rubber')">
-                                <div style="font-size:2.5rem;margin-bottom:8px;">🌲</div>
-                                <div style="font-size:0.88rem;font-weight:600;">Rubber Plant</div>
-                                <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹699</div>
-                                <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px;"><span class="star">★</span>4.7</div>
-                            </div>
-                            <div class="best-card" onclick="openProduct('jade')">
-                                <div style="font-size:2.5rem;margin-bottom:8px;">🍀</div>
-                                <div style="font-size:0.88rem;font-weight:600;">Jade Plant</div>
-                                <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹499</div>
-                                <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px;"><span class="star">★</span>4.6</div>
-                            </div>
-                            <div class="best-card" onclick="openProduct('areca')">
-                                <div style="font-size:2.5rem;margin-bottom:8px;">🌴</div>
-                                <div style="font-size:0.88rem;font-weight:600;">Areca Palm</div>
-                                <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹799</div>
-                                <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px;"><span class="star">★</span>4.8</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- BOTTOM NAV -->
-            <nav class="bottom-nav">
-                <div class="nav-item active" id="nav-home" onclick="switchNav('home')">
-                    <span class="nav-icon">🏠</span>
-                    <span class="nav-label">Home</span>
-                </div>
-                <div class="nav-item" id="nav-categories" onclick="switchNav('categories')">
-                    <span class="nav-icon">📂</span>
-                    <span class="nav-label">Categories</span>
-                </div>
-                <div class="nav-item" id="nav-wishlist" onclick="switchNav('wishlist')">
-                    <span class="nav-icon">🤍</span>
-                    <span class="nav-label">Wishlist</span>
-                </div>
-                <div class="nav-item" id="nav-orders" onclick="switchNav('orders')">
-                    <span class="nav-icon">📦</span>
-                    <span class="nav-label">Orders</span>
-                </div>
-                <div class="nav-item" id="nav-profile" onclick="switchNav('profile')">
-                    <span class="nav-icon">👤</span>
-                    <span class="nav-label">Profile</span>
-                </div>
-            </nav>
-
-            <!-- ===== SUB PAGES ===== -->
-
-            <!-- CATEGORIES -->
-            <div class="sub-page" id="sub-categories">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-categories')">←</button>
-                    <h2>Categories</h2>
-                    <button class="sub-action">🔍</button>
-                </div>
-                <div class="sub-scroll">
-                    <div class="cat-grid">
-                        <div class="cat-card" onclick="openSub('sub-allplants')">
-                            <div class="cat-emoji">🪴</div>
-                            <div class="cat-name">Indoor Plants</div>
-                            <div class="cat-count">32 Items</div>
-                        </div>
-                        <div class="cat-card" onclick="openSub('sub-allplants')">
-                            <div class="cat-emoji">🌳</div>
-                            <div class="cat-name">Outdoor Plants</div>
-                            <div class="cat-count">24 Items</div>
-                        </div>
-                        <div class="cat-card" onclick="openSub('sub-allplants')">
-                            <div class="cat-emoji">💨</div>
-                            <div class="cat-name">Air Purifying</div>
-                            <div class="cat-count">18 Items</div>
-                        </div>
-                        <div class="cat-card" onclick="openSub('sub-allplants')">
-                            <div class="cat-emoji">🌸</div>
-                            <div class="cat-name">Flowering Plants</div>
-                            <div class="cat-count">28 Items</div>
-                        </div>
-                        <div class="cat-card" onclick="openSub('sub-allplants')">
-                            <div class="cat-emoji">🌵</div>
-                            <div class="cat-name">Succulents</div>
-                            <div class="cat-count">20 Items</div>
-                        </div>
-                        <div class="cat-card" onclick="openSub('sub-allplants')">
-                            <div class="cat-emoji">🌿</div>
-                            <div class="cat-name">Medicinal Plants</div>
-                            <div class="cat-count">15 Items</div>
-                        </div>
-                        <div class="cat-card" onclick="openSub('sub-pots')">
-                            <div class="cat-emoji">🏺</div>
-                            <div class="cat-name">Pots & Planters</div>
-                            <div class="cat-count">30 Items</div>
-                        </div>
-                        <div class="cat-card" onclick="openSub('sub-seeds')">
-                            <div class="cat-emoji">🌾</div>
-                            <div class="cat-name">Seeds</div>
-                            <div class="cat-count">40 Items</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ALL PLANTS -->
-            <div class="sub-page" id="sub-allplants">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-allplants')">←</button>
-                    <h2>All Plants</h2>
-                    <button class="sub-action" onclick="openSub('sub-cart')">🛒</button>
-                </div>
-                <div class="sub-scroll">
-                    <div class="best-grid">
-                        <div class="best-card" onclick="openProduct('monstera')">
-                            <div style="font-size:2.5rem;margin-bottom:8px;">🌿</div>
-                            <div style="font-size:0.88rem;font-weight:600;">Monstera Deliciosa</div>
-                            <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹799</div>
-                        </div>
-                        <div class="best-card" onclick="openProduct('snake')">
-                            <div style="font-size:2.5rem;margin-bottom:8px;">🪴</div>
-                            <div style="font-size:0.88rem;font-weight:600;">Snake Plant</div>
-                            <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹499</div>
-                        </div>
-                        <div class="best-card" onclick="openProduct('peace')">
-                            <div style="font-size:2.5rem;margin-bottom:8px;">🌸</div>
-                            <div style="font-size:0.88rem;font-weight:600;">Peace Lily</div>
-                            <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹549</div>
-                        </div>
-                        <div class="best-card" onclick="openProduct('aloe')">
-                            <div style="font-size:2.5rem;margin-bottom:8px;">🌵</div>
-                            <div style="font-size:0.88rem;font-weight:600;">Aloe Vera</div>
-                            <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹399</div>
-                        </div>
-                        <div class="best-card" onclick="openProduct('fiddle')">
-                            <div style="font-size:2.5rem;margin-bottom:8px;">🌳</div>
-                            <div style="font-size:0.88rem;font-weight:600;">Fiddle Leaf Fig</div>
-                            <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹1,299</div>
-                        </div>
-                        <div class="best-card" onclick="openProduct('rubber')">
-                            <div style="font-size:2.5rem;margin-bottom:8px;">🌲</div>
-                            <div style="font-size:0.88rem;font-weight:600;">Rubber Plant</div>
-                            <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹699</div>
-                        </div>
-                        <div class="best-card" onclick="openProduct('jade')">
-                            <div style="font-size:2.5rem;margin-bottom:8px;">🍀</div>
-                            <div style="font-size:0.88rem;font-weight:600;">Jade Plant</div>
-                            <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹499</div>
-                        </div>
-                        <div class="best-card" onclick="openProduct('areca')">
-                            <div style="font-size:2.5rem;margin-bottom:8px;">🌴</div>
-                            <div style="font-size:0.88rem;font-weight:600;">Areca Palm</div>
-                            <div style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:3px;">₹799</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- WISHLIST -->
-            <div class="sub-page" id="sub-wishlist">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-wishlist')">←</button>
-                    <h2>My Wishlist</h2>
-                    <button class="sub-action">🗑️</button>
-                </div>
-                <div class="sub-scroll">
-                    <div class="wishlist-item">
-                        <div class="wi-img">🌳</div>
-                        <div class="wi-info">
-                            <div class="wi-name">Fiddle Leaf Fig</div>
-                            <div class="wi-price">₹1,299</div>
-                        </div>
-                        <button class="wi-heart">❤️</button>
-                        <button class="wi-add" onclick="addToCart();showToast('Added to Cart!')">Add</button>
-                    </div>
-                    <div class="wishlist-item">
-                        <div class="wi-img">🌲</div>
-                        <div class="wi-info">
-                            <div class="wi-name">Rubber Plant</div>
-                            <div class="wi-price">₹699</div>
-                        </div>
-                        <button class="wi-heart">❤️</button>
-                        <button class="wi-add" onclick="addToCart();showToast('Added to Cart!')">Add</button>
-                    </div>
-                    <div class="wishlist-item">
-                        <div class="wi-img">🍀</div>
-                        <div class="wi-info">
-                            <div class="wi-name">Jade Plant</div>
-                            <div class="wi-price">₹499</div>
-                        </div>
-                        <button class="wi-heart">❤️</button>
-                        <button class="wi-add" onclick="addToCart();showToast('Added to Cart!')">Add</button>
-                    </div>
-                    <div class="wishlist-item">
-                        <div class="wi-img">🌴</div>
-                        <div class="wi-info">
-                            <div class="wi-name">Areca Palm</div>
-                            <div class="wi-price">₹799</div>
-                        </div>
-                        <button class="wi-heart">❤️</button>
-                        <button class="wi-add" onclick="addToCart();showToast('Added to Cart!')">Add</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ORDERS -->
-            <div class="sub-page" id="sub-orders">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-orders')">←</button>
-                    <h2>My Orders</h2>
-                </div>
-                <div class="sub-scroll">
-                    <div class="order-tabs">
-                        <div class="order-tab active" onclick="setOrderTab(this)">All</div>
-                        <div class="order-tab" onclick="setOrderTab(this)">Processing</div>
-                        <div class="order-tab" onclick="setOrderTab(this)">Shipped</div>
-                        <div class="order-tab" onclick="setOrderTab(this)">Delivered</div>
-                        <div class="order-tab" onclick="setOrderTab(this)">Cancelled</div>
-                    </div>
-                    <div class="order-card">
-                        <div class="order-card-top">
-                            <div class="order-img">🌿</div>
-                            <div class="order-info">
-                                <div class="order-no">Order #PL12345</div>
-                                <div class="order-name">Monstera Deliciosa</div>
-                                <div class="order-price">₹799</div>
-                            </div>
-                            <span class="order-status status-delivered">Delivered</span>
-                        </div>
-                        <div class="order-date">Ordered on 20 May 2024</div>
-                    </div>
-                    <div class="order-card">
-                        <div class="order-card-top">
-                            <div class="order-img">🌸</div>
-                            <div class="order-info">
-                                <div class="order-no">Order #PL12346</div>
-                                <div class="order-name">Peace Lily</div>
-                                <div class="order-price">₹549</div>
-                            </div>
-                            <span class="order-status status-shipped">Shipped</span>
-                        </div>
-                        <div class="order-date">Ordered on 18 May 2024</div>
-                    </div>
-                    <div class="order-card">
-                        <div class="order-card-top">
-                            <div class="order-img">🪴</div>
-                            <div class="order-info">
-                                <div class="order-no">Order #PL12347</div>
-                                <div class="order-name">Snake Plant</div>
-                                <div class="order-price">₹499</div>
-                            </div>
-                            <span class="order-status status-processing">Processing</span>
-                        </div>
-                        <div class="order-date">Ordered on 15 May 2024</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PROFILE -->
-            <div class="sub-page" id="sub-profile">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-profile')">←</button>
-                    <h2>Profile</h2>
-                </div>
-                <div class="sub-scroll">
-                    <div class="profile-header-card">
-                        <div class="profile-avatar">👨</div>
-                        <div>
-                            <div class="profile-name">John Doe</div>
-                            <div class="profile-phone">+91 98765 43210</div>
-                            <div class="profile-email">johndoe@gmail.com</div>
-                        </div>
-                        <button class="profile-edit">✏️</button>
-                    </div>
-                    <div class="profile-menu-item" onclick="openSub('sub-orders')">
-                        <div class="pmi-icon">📦</div>
-                        <span class="pmi-label">My Orders</span>
-                        <span class="pmi-arrow">›</span>
-                    </div>
-                    <div class="profile-menu-item" onclick="openSub('sub-wishlist')">
-                        <div class="pmi-icon">🤍</div>
-                        <span class="pmi-label">My Wishlist</span>
-                        <span class="pmi-arrow">›</span>
-                    </div>
-                    <div class="profile-menu-item">
-                        <div class="pmi-icon">📍</div>
-                        <span class="pmi-label">My Addresses</span>
-                        <span class="pmi-arrow">›</span>
-                    </div>
-                    <div class="profile-menu-item">
-                        <div class="pmi-icon">💳</div>
-                        <span class="pmi-label">Payment Methods</span>
-                        <span class="pmi-arrow">›</span>
-                    </div>
-                    <div class="profile-menu-item" onclick="openSub('sub-care')">
-                        <div class="pmi-icon">🌱</div>
-                        <span class="pmi-label">Plant Care Reminders</span>
-                        <span class="pmi-arrow">›</span>
-                    </div>
-                    <div class="profile-menu-item">
-                        <div class="pmi-icon">⚙️</div>
-                        <span class="pmi-label">Settings</span>
-                        <span class="pmi-arrow">›</span>
-                    </div>
-                    <div class="profile-menu-item">
-                        <div class="pmi-icon">❓</div>
-                        <span class="pmi-label">Help & Support</span>
-                        <span class="pmi-arrow">›</span>
-                    </div>
-                    <div class="profile-menu-item">
-                        <div class="pmi-icon">ℹ️</div>
-                        <span class="pmi-label">About Us</span>
-                        <span class="pmi-arrow">›</span>
-                    </div>
-                    <button class="logout-btn" onclick="goToSignup()">🚪 Logout</button>
-                </div>
-            </div>
-
-            <!-- CART -->
-            <div class="sub-page" id="sub-cart">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-cart')">←</button>
-                    <h2>My Cart <span style="font-size:0.82rem;color:var(--text-light);font-weight:400;">3 Items</span></h2>
-                </div>
-                <div class="sub-scroll">
-                    <div class="cart-item">
-                        <div class="cart-item-img">🪴</div>
-                        <div class="cart-item-info">
-                            <div class="cart-item-name">Snake Plant</div>
-                            <div class="cart-item-price">₹499</div>
-                            <div class="qty-control">
-                                <button class="qty-btn">−</button>
-                                <span class="qty-val">1</span>
-                                <button class="qty-btn">+</button>
-                            </div>
-                        </div>
-                        <button class="cart-del">🗑️</button>
-                    </div>
-                    <div class="cart-item">
-                        <div class="cart-item-img">🌸</div>
-                        <div class="cart-item-info">
-                            <div class="cart-item-name">Peace Lily</div>
-                            <div class="cart-item-price">₹549</div>
-                            <div class="qty-control">
-                                <button class="qty-btn">−</button>
-                                <span class="qty-val">1</span>
-                                <button class="qty-btn">+</button>
-                            </div>
-                        </div>
-                        <button class="cart-del">🗑️</button>
-                    </div>
-                    <div class="cart-item">
-                        <div class="cart-item-img">🌵</div>
-                        <div class="cart-item-info">
-                            <div class="cart-item-name">Aloe Vera</div>
-                            <div class="cart-item-price">₹399</div>
-                            <div class="qty-control">
-                                <button class="qty-btn">−</button>
-                                <span class="qty-val">1</span>
-                                <button class="qty-btn">+</button>
-                            </div>
-                        </div>
-                        <button class="cart-del">🗑️</button>
-                    </div>
-                    <div class="coupon-row">
-                        <span>🏷️</span>
-                        <input type="text" placeholder="Apply Coupon Code">
-                        <button onclick="showToast('Coupon Applied! -₹150')">Apply</button>
-                    </div>
-                    <div class="cart-summary">
-                        <div class="summary-row"><span>Subtotal</span><span>₹1,447</span></div>
-                        <div class="summary-row"><span>Delivery Charges</span><span>₹40</span></div>
-                        <div class="summary-row"><span>Discount</span><span class="discount">-₹150</span></div>
-                        <div class="summary-row total"><span>Total Amount</span><span>₹1,337</span></div>
-                    </div>
-                    <button class="btn-checkout-main" onclick="openSub('sub-checkout')">Proceed to Checkout →</button>
-                </div>
-            </div>
-
-            <!-- PRODUCT DETAIL -->
-            <div class="sub-page" id="sub-product">
-                <div class="sub-header">
-                    <button class="back-btn" id="product-back" onclick="closeSub('sub-product')">←</button>
-                    <h2 id="product-page-title">Product</h2>
-                    <button class="sub-action" id="product-wish-btn">🤍</button>
-                </div>
-                <div class="sub-scroll">
-                    <div class="product-img-big" id="product-big-img">🌿</div>
-                    <div class="product-dots">
-                        <div class="dot active"></div>
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                    </div>
-                    <div class="product-name-big" id="product-big-name">Monstera Deliciosa</div>
-                    <div class="product-price-row">
-                        <span class="product-price-big" id="product-big-price">₹799</span>
-                        <span class="product-price-old" id="product-old-price">₹999</span>
-                        <span class="product-off">20% OFF</span>
-                    </div>
-                    <div class="product-rating-row">
-                        <span class="rating-stars">★★★★★</span>
-                        <span class="rating-count">4.8 (128 reviews)</span>
-                    </div>
-                    <div class="product-tags">
-                        <span class="product-tag">🏠 Indoor Plant</span>
-                        <span class="product-tag">☀️ Medium Light</span>
-                        <span class="product-tag">💧 Weekly</span>
-                    </div>
-                    <p class="product-desc" id="product-big-desc">Monstera is a tropical plant known for its stunning leaves and easy maintenance. Perfect for homes and offices, it purifies the air and adds a lush, green touch to any space.</p>
-                    <div class="pot-select-title">Select Pot</div>
-                    <div class="pot-options">
-                        <div class="pot-opt selected" onclick="selectPot(this)">White</div>
-                        <div class="pot-opt" onclick="selectPot(this)">Black</div>
-                        <div class="pot-opt" onclick="selectPot(this)">Terracotta</div>
-                        <div class="pot-opt" onclick="selectPot(this)">Blue</div>
-                    </div>
-                    <div class="quantity-row">
-                        <span class="qty-label">Quantity</span>
-                        <button class="qty-btn">−</button>
-                        <span class="qty-val">1</span>
-                        <button class="qty-btn">+</button>
-                    </div>
-                    <div class="product-btns">
-                        <button class="btn-add-cart" onclick="addToCart();showToast('Added to Cart! 🛒')">Add to Cart</button>
-                        <button class="btn-buy-now" onclick="openSub('sub-checkout')">Buy Now</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CARE TIPS -->
-            <div class="sub-page" id="sub-care">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-care')">←</button>
-                    <h2>Plant Care Tips</h2>
-                </div>
-                <div class="sub-scroll">
-                    <div class="care-item">
-                        <div class="care-icon">💧</div>
-                        <div class="care-info">
-                            <h4>Watering Guide</h4>
-                            <p>How much water do your plants need? Learn the right schedule.</p>
-                        </div>
-                        <span class="care-arrow">›</span>
-                    </div>
-                    <div class="care-item">
-                        <div class="care-icon">☀️</div>
-                        <div class="care-info">
-                            <h4>Light Guide</h4>
-                            <p>Find the right light for your plants. Indoor vs outdoor tips.</p>
-                        </div>
-                        <span class="care-arrow">›</span>
-                    </div>
-                    <div class="care-item">
-                        <div class="care-icon">🌿</div>
-                        <div class="care-info">
-                            <h4>Fertilizer Guide</h4>
-                            <p>When and how to feed your plants for maximum growth.</p>
-                        </div>
-                        <span class="care-arrow">›</span>
-                    </div>
-                    <div class="care-item">
-                        <div class="care-icon">🪴</div>
-                        <div class="care-info">
-                            <h4>Repotting Guide</h4>
-                            <p>Signs your plant needs a new pot and how to repot safely.</p>
-                        </div>
-                        <span class="care-arrow">›</span>
-                    </div>
-                    <div class="care-item">
-                        <div class="care-icon">🐛</div>
-                        <div class="care-info">
-                            <h4>Pest Control</h4>
-                            <p>Identify and treat common plant pests effectively at home.</p>
-                        </div>
-                        <span class="care-arrow">›</span>
-                    </div>
-                    <div class="care-item">
-                        <div class="care-icon">🌡️</div>
-                        <div class="care-info">
-                            <h4>Temperature Guide</h4>
-                            <p>Optimal temperature ranges for tropical and desert plants.</p>
-                        </div>
-                        <span class="care-arrow">›</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SEEDS -->
-            <div class="sub-page" id="sub-seeds">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-seeds')">←</button>
-                    <h2>Seeds</h2>
-                </div>
-                <div class="sub-scroll">
-                    <div class="seeds-grid">
-                        <div class="seed-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="seed-emoji">🌻</div>
-                            <div class="seed-name">Sunflower Seeds</div>
-                            <div class="seed-price">₹99</div>
-                        </div>
-                        <div class="seed-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="seed-emoji">🌹</div>
-                            <div class="seed-name">Rose Seeds</div>
-                            <div class="seed-price">₹149</div>
-                        </div>
-                        <div class="seed-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="seed-emoji">🌿</div>
-                            <div class="seed-name">Basil Seeds</div>
-                            <div class="seed-price">₹79</div>
-                        </div>
-                        <div class="seed-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="seed-emoji">🍅</div>
-                            <div class="seed-name">Tomato Seeds</div>
-                            <div class="seed-price">₹129</div>
-                        </div>
-                        <div class="seed-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="seed-emoji">🌶️</div>
-                            <div class="seed-name">Chilli Seeds</div>
-                            <div class="seed-price">₹89</div>
-                        </div>
-                        <div class="seed-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="seed-emoji">🌾</div>
-                            <div class="seed-name">Wheat Grass</div>
-                            <div class="seed-price">₹119</div>
-                        </div>
-                        <div class="seed-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="seed-emoji">🥬</div>
-                            <div class="seed-name">Spinach Seeds</div>
-                            <div class="seed-price">₹69</div>
-                        </div>
-                        <div class="seed-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="seed-emoji">🌷</div>
-                            <div class="seed-name">Tulip Seeds</div>
-                            <div class="seed-price">₹199</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- POTS -->
-            <div class="sub-page" id="sub-pots">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-pots')">←</button>
-                    <h2>Pots & Planters</h2>
-                </div>
-                <div class="sub-scroll">
-                    <div class="pots-grid">
-                        <div class="pot-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="pot-emoji">⬜</div>
-                            <div class="pot-name">White Ceramic</div>
-                            <div class="pot-price">₹299</div>
-                        </div>
-                        <div class="pot-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="pot-emoji">⬛</div>
-                            <div class="pot-name">Black Matte</div>
-                            <div class="pot-price">₹349</div>
-                        </div>
-                        <div class="pot-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="pot-emoji">🟫</div>
-                            <div class="pot-name">Terracotta</div>
-                            <div class="pot-price">₹199</div>
-                        </div>
-                        <div class="pot-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="pot-emoji">🪣</div>
-                            <div class="pot-name">Hanging Planter</div>
-                            <div class="pot-price">₹449</div>
-                        </div>
-                        <div class="pot-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="pot-emoji">🟦</div>
-                            <div class="pot-name">Blue Glazed</div>
-                            <div class="pot-price">₹399</div>
-                        </div>
-                        <div class="pot-card" onclick="showToast('Added to Cart! 🛒');addToCart()">
-                            <div class="pot-emoji">🌿</div>
-                            <div class="pot-name">Bamboo Pot</div>
-                            <div class="pot-price">₹499</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- OFFERS -->
-            <div class="sub-page" id="sub-offers">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-offers')">←</button>
-                    <h2>Offers & Deals</h2>
-                </div>
-                <div class="sub-scroll">
-                    <div class="offer-card" onclick="showToast('Coupon PLANT20 Copied!')">
-                        <div class="offer-code">PLANT20</div>
-                        <div class="offer-desc">Get 20% off on all Indoor Plants</div>
-                        <div class="offer-expiry">Valid till 31 May 2024</div>
-                    </div>
-                    <div class="offer-card orange" onclick="showToast('Coupon FREESHIP Copied!')">
-                        <div class="offer-code">FREESHIP</div>
-                        <div class="offer-desc">Free delivery on orders above ₹599</div>
-                        <div class="offer-expiry">Valid till 30 June 2024</div>
-                    </div>
-                    <div class="offer-card blue" onclick="showToast('Coupon SEEDS50 Copied!')">
-                        <div class="offer-code">SEEDS50</div>
-                        <div class="offer-desc">Buy 2 seed packets, get 1 free</div>
-                        <div class="offer-expiry">Valid till 15 June 2024</div>
-                    </div>
-                    <div class="offer-card" style="background:linear-gradient(120deg,#6d4c41,#a1887f);" onclick="showToast('Coupon POTS30 Copied!')">
-                        <div class="offer-code">POTS30</div>
-                        <div class="offer-desc">30% off on all Ceramic Pots</div>
-                        <div class="offer-expiry">Valid till 20 June 2024</div>
-                    </div>
-                    <div class="offer-card" style="background:linear-gradient(120deg,#1565c0,#42a5f5);" onclick="showToast('Coupon NEWUSER Copied!')">
-                        <div class="offer-code">NEWUSER</div>
-                        <div class="offer-desc">₹200 off on first order above ₹999</div>
-                        <div class="offer-expiry">For new users only</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CHECKOUT -->
-            <div class="sub-page" id="sub-checkout">
-                <div class="sub-header">
-                    <button class="back-btn" onclick="closeSub('sub-checkout')">←</button>
-                    <h2>Checkout</h2>
-                </div>
-                <div class="sub-scroll">
-                    <div class="checkout-section-title">Delivery Address</div>
-                    <div class="address-card">
-                        <div class="address-name">John Doe <span class="address-change">Change</span></div>
-                        <div class="address-details">123 Green Street, Eco City,<br>Greenland - 60001<br>+91 98765 43210</div>
-                    </div>
-                    <div class="checkout-section-title">Payment Method</div>
-                    <div class="payment-option" onclick="selectPayment(this)">
-                        <span class="pay-icon">📱</span>
-                        <span class="pay-label">UPI</span>
-                        <div class="radio-circle selected">
-                            <div class="radio-dot"></div>
-                        </div>
-                    </div>
-                    <div class="payment-option" onclick="selectPayment(this)">
-                        <span class="pay-icon">💳</span>
-                        <span class="pay-label">Credit / Debit Card</span>
-                        <div class="radio-circle"></div>
-                    </div>
-                    <div class="payment-option" onclick="selectPayment(this)">
-                        <span class="pay-icon">🏦</span>
-                        <span class="pay-label">Net Banking</span>
-                        <div class="radio-circle"></div>
-                    </div>
-                    <div class="payment-option" onclick="selectPayment(this)">
-                        <span class="pay-icon">💵</span>
-                        <span class="pay-label">Cash on Delivery</span>
-                        <div class="radio-circle"></div>
-                    </div>
-                    <div class="checkout-total">
-                        <span>Total Amount</span>
-                        <span>₹1,337</span>
-                    </div>
-                    <button class="btn-checkout-main" onclick="placeOrder()">Place Order 🌿</button>
-                </div>
-            </div>
-
+ 
+    <div class="hero-banner" onclick="navTo('offers')">
+      <div class="hero-text">
+        <h3>Green is<br/>Good for You</h3>
+        <a>Explore Now →</a>
+      </div>
+    </div>
+ 
+    <div class="quick-cats">
+      <div class="qcat" onclick="navTo('categories')"><span class="qcat-icon">🌱</span><span>Plants</span></div>
+      <div class="qcat" onclick="navTo('categories')"><span class="qcat-icon">🪴</span><span>Pots</span></div>
+      <div class="qcat" onclick="navTo('care')"><span class="qcat-icon">💧</span><span>Care</span></div>
+      <div class="qcat" onclick="navTo('categories')"><span class="qcat-icon">🌸</span><span>Seeds</span></div>
+      <div class="qcat" onclick="navTo('offers')"><span class="qcat-icon">🏷️</span><span>Offers</span></div>
+    </div>
+ 
+    <div class="sec-header">
+      <h2>Popular Plants</h2>
+      <a onclick="navTo('categories')">View All</a>
+    </div>
+    <div class="plant-scroll">
+      <div class="plant-card" onclick="openProduct(0)">
+        <div class="plant-emoji" style="display:flex;align-items:center;justify-content:center;height:110px;background:var(--green-pale);border-radius:10px;font-size:60px;margin-bottom:10px;">🪴</div>
+        <div class="plant-name">Snake Plant</div>
+        <div class="plant-rating">⭐ 4.6</div>
+        <div class="plant-price">₹499</div>
+      </div>
+      <div class="plant-card" onclick="openProduct(1)">
+        <div class="plant-emoji" style="display:flex;align-items:center;justify-content:center;height:110px;background:var(--green-pale);border-radius:10px;font-size:60px;margin-bottom:10px;">🌸</div>
+        <div class="plant-name">Peace Lily</div>
+        <div class="plant-rating">⭐ 4.7</div>
+        <div class="plant-price">₹549</div>
+      </div>
+      <div class="plant-card" onclick="openProduct(2)">
+        <div class="plant-emoji" style="display:flex;align-items:center;justify-content:center;height:110px;background:var(--green-pale);border-radius:10px;font-size:60px;margin-bottom:10px;">🌿</div>
+        <div class="plant-name">Aloe Vera</div>
+        <div class="plant-rating">⭐ 4.5</div>
+        <div class="plant-price">₹399</div>
+      </div>
+      <div class="plant-card" onclick="openProduct(3)">
+        <div class="plant-emoji" style="display:flex;align-items:center;justify-content:center;height:110px;background:var(--green-pale);border-radius:10px;font-size:60px;margin-bottom:10px;">🍃</div>
+        <div class="plant-name">Monstera</div>
+        <div class="plant-rating">⭐ 4.8</div>
+        <div class="plant-price">₹799</div>
+      </div>
+    </div>
+ 
+    <div class="sec-header">
+      <h2>Best Sellers 🏆</h2>
+      <a onclick="navTo('categories')">View All</a>
+    </div>
+    <div class="bestsellers-grid">
+      <div class="bs-card" onclick="openProduct(4)">
+        <div class="bs-emoji">🌴</div>
+        <div class="bs-name">Fiddle Leaf Fig</div>
+        <div class="bs-rating">⭐ 4.9</div>
+        <div class="bs-price">₹1,299</div>
+      </div>
+      <div class="bs-card" onclick="openProduct(5)">
+        <div class="bs-emoji">🌳</div>
+        <div class="bs-name">Rubber Plant</div>
+        <div class="bs-rating">⭐ 4.6</div>
+        <div class="bs-price">₹699</div>
+      </div>
+      <div class="bs-card" onclick="openProduct(6)">
+        <div class="bs-emoji">🍀</div>
+        <div class="bs-name">Jade Plant</div>
+        <div class="bs-rating">⭐ 4.4</div>
+        <div class="bs-price">₹499</div>
+      </div>
+      <div class="bs-card" onclick="openProduct(7)">
+        <div class="bs-emoji">🌾</div>
+        <div class="bs-name">Areca Palm</div>
+        <div class="bs-rating">⭐ 4.7</div>
+        <div class="bs-price">₹799</div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ── CATEGORIES SECTION ── -->
+  <div class="app-section scrollable" id="sec-categories">
+    <div class="cat-header">
+      <div class="cat-header-row">
+        <h1>Categories</h1>
+        <div class="icon-btn" onclick="showToast('🔍 Search coming soon!')">🔍</div>
+      </div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-tile" onclick="openCatProducts('Indoor Plants')"><div class="ct-emoji">🌱</div><div class="ct-name">Indoor Plants</div><div class="ct-count">32 Items</div></div>
+      <div class="cat-tile" onclick="openCatProducts('Outdoor Plants')"><div class="ct-emoji">🌳</div><div class="ct-name">Outdoor Plants</div><div class="ct-count">24 Items</div></div>
+      <div class="cat-tile" onclick="openCatProducts('Air Purifying')"><div class="ct-emoji">🌬️</div><div class="ct-name">Air Purifying</div><div class="ct-count">18 Items</div></div>
+      <div class="cat-tile" onclick="openCatProducts('Flowering Plants')"><div class="ct-emoji">🌸</div><div class="ct-name">Flowering Plants</div><div class="ct-count">28 Items</div></div>
+      <div class="cat-tile" onclick="openCatProducts('Succulents')"><div class="ct-emoji">🌵</div><div class="ct-name">Succulents</div><div class="ct-count">20 Items</div></div>
+      <div class="cat-tile" onclick="openCatProducts('Medicinal Plants')"><div class="ct-emoji">🌿</div><div class="ct-name">Medicinal Plants</div><div class="ct-count">15 Items</div></div>
+      <div class="cat-tile" onclick="openCatProducts('Pots & Planters')"><div class="ct-emoji">🪴</div><div class="ct-name">Pots & Planters</div><div class="ct-count">30 Items</div></div>
+      <div class="cat-tile" onclick="openCatProducts('Seeds')"><div class="ct-emoji">🌰</div><div class="ct-name">Seeds</div><div class="ct-count">40 Items</div></div>
+    </div>
+  </div>
+ 
+  <!-- ── PRODUCT DETAIL SECTION ── -->
+  <div class="app-section scrollable" id="sec-product">
+    <div class="prod-header">
+      <div class="back-btn" onclick="goBack()">←</div>
+      <div style="font-size:15px;font-weight:600;" id="prod-category">Indoor Plant</div>
+      <div class="back-btn" id="prod-wish-btn" onclick="toggleWishFromProd()" style="font-size:22px;">🤍</div>
+    </div>
+    <div class="prod-image-area" id="prod-image">🍃</div>
+    <div class="prod-image-dots">
+      <span class="active"></span><span></span><span></span>
+    </div>
+    <div class="prod-info">
+      <div class="prod-title" id="prod-title">Monstera Deliciosa</div>
+      <div class="prod-price-row">
+        <span class="prod-price" id="prod-price">₹799</span>
+        <span class="prod-mrp" id="prod-mrp">₹999</span>
+        <span class="prod-off" id="prod-off">20% OFF</span>
+      </div>
+      <div class="prod-rating">⭐ <span id="prod-rating">4.8</span> <span id="prod-rcount">(128)</span></div>
+      <p class="prod-desc" id="prod-desc">Monstera is a tropical plant known for its stunning leaves and easy maintenance. Perfect for indoor spaces with indirect sunlight.</p>
+      <div class="prod-badges">
+        <span class="prod-badge">🏠 Indoor Plant</span>
+        <span class="prod-badge">☀️ Medium Light</span>
+        <span class="prod-badge">💧 Weekly Watering</span>
+      </div>
+      <div class="prod-pot-label">Select Pot</div>
+      <div class="pot-options">
+        <div class="pot-opt selected" onclick="selectPot(this)">White</div>
+        <div class="pot-opt" onclick="selectPot(this)">Black</div>
+        <div class="pot-opt" onclick="selectPot(this)">Terracotta</div>
+        <div class="pot-opt" onclick="selectPot(this)">Blue</div>
+      </div>
+      <div class="qty-row">
+        <label>Quantity</label>
+        <div class="qty-ctrl">
+          <div class="qty-btn" onclick="changeQty(-1)">−</div>
+          <span class="qty-num" id="prod-qty">1</span>
+          <div class="qty-btn" onclick="changeQty(1)">+</div>
         </div>
-        <!-- end app-wrapper -->
+      </div>
     </div>
-    <!-- end page-app -->
-
-    <!-- TOAST -->
-    <div class="toast" id="toast"></div>
-
-    <!-- SUCCESS MODAL -->
-    <div class="modal-overlay" id="order-modal">
-        <div class="modal-box">
-            <div class="modal-icon">🎉</div>
-            <div class="modal-title">Order Placed!</div>
-            <div class="modal-desc">Your plants are on their way. Thank you for shopping with Plantify! 🌿</div>
-            <button class="modal-btn" onclick="closeModal()">Continue Shopping</button>
+    <div class="prod-actions">
+      <button class="btn-green" onclick="addToCart()">🛒 Add to Cart</button>
+      <button class="btn-outline-green" onclick="buyNow()">Buy Now</button>
+    </div>
+  </div>
+ 
+  <!-- ── WISHLIST SECTION ── -->
+  <div class="app-section scrollable" id="sec-wishlist">
+    <div class="wl-header">
+      <div>
+        <h1>My Wishlist</h1>
+        <p style="color:rgba(255,255,255,.6);font-size:13px;margin-top:3px;" id="wl-count">4 items saved</p>
+      </div>
+      <div class="icon-btn" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;" onclick="showToast('🗑️ All cleared!')">🗑️</div>
+    </div>
+    <div id="wl-list"></div>
+  </div>
+ 
+  <!-- ── ORDERS SECTION ── -->
+  <div class="app-section scrollable" id="sec-orders">
+    <div class="orders-header">
+      <h1>My Orders</h1>
+    </div>
+    <div class="order-tabs">
+      <div class="order-tab active" onclick="filterOrders('All',this)">All</div>
+      <div class="order-tab" onclick="filterOrders('Processing',this)">Processing</div>
+      <div class="order-tab" onclick="filterOrders('Shipped',this)">Shipped</div>
+      <div class="order-tab" onclick="filterOrders('Delivered',this)">Delivered</div>
+      <div class="order-tab" onclick="filterOrders('Cancelled',this)">Cancelled</div>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+ 
+  <!-- ── CHECKOUT SECTION ── -->
+  <div class="app-section scrollable" id="sec-checkout">
+    <div class="checkout-header">
+      <div class="back-btn" onclick="navTo('cart')">←</div>
+      <h1>Checkout</h1>
+    </div>
+    <div class="checkout-section">
+      <h3>Delivery Address</h3>
+      <div class="addr-row">
+        <div>
+          <div class="addr-name" id="co-user-name">John Doe</div>
+          <div class="addr-text">123 Green Street, Eco City,<br/>Greenland - 600001<br/>+91 98765 43210</div>
         </div>
+        <div class="change-btn" onclick="showToast('📍 Address change coming soon!')">Change</div>
+      </div>
     </div>
-
-    <script>
-        // ---- NAVIGATION ----
-        function showPage(id) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-        }
-
-        function goToLogin() {
-            const name = document.getElementById('signup-name') ? document.getElementById('signup-name').value : '';
-            showPage('page-login');
-        }
-
-        function goToSignup() {
-            showPage('page-signup');
-        }
-
-        function goToApp() {
-            showPage('page-app');
-            switchNav('home');
-        }
-
-        // ---- BOTTOM NAV ----
-        const navMap = {
-            home: null,
-            categories: 'sub-categories',
-            wishlist: 'sub-wishlist',
-            orders: 'sub-orders',
-            profile: 'sub-profile'
-        };
-
-        function switchNav(tab) {
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById('nav-' + tab).classList.add('active');
-            // Close all sub pages
-            document.querySelectorAll('.sub-page').forEach(sp => sp.classList.remove('active'));
-            if (navMap[tab]) {
-                document.getElementById(navMap[tab]).classList.add('active');
-            }
-        }
-
-        // ---- SUB PAGES ----
-        function openSub(id) {
-            document.querySelectorAll('.sub-page').forEach(sp => sp.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-        }
-
-        function closeSub(id) {
-            document.getElementById(id).classList.remove('active');
-        }
-
-        // ---- PRODUCT DATA ----
-        const products = {
-            monstera: {
-                name: 'Monstera Deliciosa',
-                emoji: '🌿',
-                price: '₹799',
-                old: '₹999',
-                desc: 'Monstera is a tropical plant known for its stunning leaves and easy maintenance. Perfect for homes and offices.'
-            },
-            snake: {
-                name: 'Snake Plant',
-                emoji: '🪴',
-                price: '₹499',
-                old: '₹649',
-                desc: 'Snake Plant is one of the hardiest houseplants. It thrives in low light and needs minimal watering.'
-            },
-            peace: {
-                name: 'Peace Lily',
-                emoji: '🌸',
-                price: '₹549',
-                old: '₹699',
-                desc: 'Peace Lily produces beautiful white blooms and is excellent at purifying indoor air.'
-            },
-            aloe: {
-                name: 'Aloe Vera',
-                emoji: '🌵',
-                price: '₹399',
-                old: '₹499',
-                desc: 'Aloe Vera is a succulent with medicinal properties. Very easy to care for and great for skin.'
-            },
-            fiddle: {
-                name: 'Fiddle Leaf Fig',
-                emoji: '🌳',
-                price: '₹1,299',
-                old: '₹1,599',
-                desc: 'The Fiddle Leaf Fig is a stunning statement plant with large, glossy leaves. A designer favourite.'
-            },
-            rubber: {
-                name: 'Rubber Plant',
-                emoji: '🌲',
-                price: '₹699',
-                old: '₹899',
-                desc: 'Rubber Plant has thick, glossy leaves and is very tolerant of indoor conditions.'
-            },
-            jade: {
-                name: 'Jade Plant',
-                emoji: '🍀',
-                price: '₹499',
-                old: '₹649',
-                desc: 'Jade Plant is a succulent believed to bring good luck. Easy care and long-lived.'
-            },
-            areca: {
-                name: 'Areca Palm',
-                emoji: '🌴',
-                price: '₹799',
-                old: '₹999',
-                desc: 'Areca Palm is a beautiful, feathery palm that acts as a natural humidifier indoors.'
-            },
-        };
-
-        function openProduct(key) {
-            const p = products[key];
-            document.getElementById('product-page-title').textContent = p.name;
-            document.getElementById('product-big-img').textContent = p.emoji;
-            document.getElementById('product-big-name').textContent = p.name;
-            document.getElementById('product-big-price').textContent = p.price;
-            document.getElementById('product-old-price').textContent = p.old;
-            document.getElementById('product-big-desc').textContent = p.desc;
-            openSub('sub-product');
-        }
-
-        // ---- POT SELECT ----
-        function selectPot(el) {
-            document.querySelectorAll('.pot-opt').forEach(p => p.classList.remove('selected'));
-            el.classList.add('selected');
-        }
-
-        // ---- PAYMENT SELECT ----
-        function selectPayment(el) {
-            document.querySelectorAll('.payment-option .radio-circle').forEach(r => {
-                r.classList.remove('selected');
-                r.innerHTML = '';
-            });
-            const circle = el.querySelector('.radio-circle');
-            circle.classList.add('selected');
-            circle.innerHTML = '<div class="radio-dot"></div>';
-        }
-
-        // ---- ORDER TABS ----
-        function setOrderTab(el) {
-            document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
-            el.classList.add('active');
-        }
-
-        // ---- CART COUNT ----
-        let cartCount = 3;
-
-        function addToCart() {
-            cartCount++;
-            document.getElementById('cart-badge').textContent = cartCount;
-        }
-
-        // ---- TOAST ----
-        let toastTimer;
-
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-        }
-
-        // ---- PLACE ORDER ----
-        function placeOrder() {
-            closeSub('sub-checkout');
-            document.getElementById('order-modal').classList.add('show');
-        }
-
-        function closeModal() {
-            document.getElementById('order-modal').classList.remove('show');
-            switchNav('home');
-        }
-
-        // ---- QTY BUTTONS ----
-        document.addEventListener('click', function(e) {
-            if (e.target.classList.contains('qty-btn')) {
-                const parent = e.target.closest('.qty-control') || e.target.closest('.quantity-row');
-                if (!parent) return;
-                const val = parent.querySelector('.qty-val');
-                let n = parseInt(val.textContent);
-                if (e.target.textContent === '+') n = Math.min(n + 1, 10);
-                if (e.target.textContent === '−') n = Math.max(n - 1, 1);
-                val.textContent = n;
-            }
-            if (e.target.classList.contains('cart-del')) {
-                e.target.closest('.cart-item').style.opacity = '0';
-                setTimeout(() => e.target.closest('.cart-item').remove(), 300);
-                showToast('Item Removed');
-            }
-            if (e.target.id === 'product-wish-btn') {
-                e.target.textContent = e.target.textContent === '🤍' ? '❤️' : '🤍';
-                showToast(e.target.textContent === '❤️' ? 'Added to Wishlist!' : 'Removed from Wishlist');
-            }
-        });
-    </script>
+    <div class="checkout-section">
+      <h3>Payment Method</h3>
+      <div class="payment-opt" onclick="selectPay(this)">
+        <div class="pay-radio selected"></div>
+        <span class="pay-icon">📱</span>
+        <span class="pay-name">UPI</span>
+      </div>
+      <div class="payment-opt" onclick="selectPay(this)">
+        <div class="pay-radio"></div>
+        <span class="pay-icon">💳</span>
+        <span class="pay-name">Credit / Debit Card</span>
+      </div>
+      <div class="payment-opt" onclick="selectPay(this)">
+        <div class="pay-radio"></div>
+        <span class="pay-icon">🏦</span>
+        <span class="pay-name">Net Banking</span>
+      </div>
+      <div class="payment-opt" onclick="selectPay(this)">
+        <div class="pay-radio"></div>
+        <span class="pay-icon">💵</span>
+        <span class="pay-name">Cash on Delivery</span>
+      </div>
+    </div>
+    <div class="checkout-section">
+      <h3>Order Summary</h3>
+      <div class="cs-row"><span>Subtotal</span><span id="co-sub">₹1,447</span></div>
+      <div class="cs-row"><span>Delivery Charges</span><span>₹40</span></div>
+      <div class="cs-row"><span>Discount</span><span class="cs-discount" id="co-disc">−₹150</span></div>
+      <div class="cs-row total"><span>Total Amount</span><span id="co-total">₹1,337</span></div>
+    </div>
+    <div class="place-order-btn">
+      <button class="btn-green" onclick="placeOrder()">Place Order 🌿</button>
+    </div>
+  </div>
+ 
+  <!-- ── PLANT CARE SECTION ── -->
+  <div class="app-section scrollable" id="sec-care">
+    <div class="care-header">
+      <div class="back-btn" onclick="navTo('home')" style="color:#fff;">←</div>
+      <h1>Plant Care Tips</h1>
+    </div>
+    <div class="care-item" onclick="openCareGuide('Watering Guide')">
+      <div class="ci-left">
+        <div class="ci-ic">💧</div>
+        <div class="ci-text">
+          <h4>Watering Guide</h4>
+          <p>How much water do your plants need?</p>
+        </div>
+      </div>
+      <span class="ci-arrow">›</span>
+    </div>
+    <div class="care-item" onclick="openCareGuide('Light Guide')">
+      <div class="ci-left">
+        <div class="ci-ic">☀️</div>
+        <div class="ci-text">
+          <h4>Light Guide</h4>
+          <p>Find the right light for your plants.</p>
+        </div>
+      </div>
+      <span class="ci-arrow">›</span>
+    </div>
+    <div class="care-item" onclick="openCareGuide('Fertilizer Guide')">
+      <div class="ci-left">
+        <div class="ci-ic">🌾</div>
+        <div class="ci-text">
+          <h4>Fertilizer Guide</h4>
+          <p>When and how to feed your plants.</p>
+        </div>
+      </div>
+      <span class="ci-arrow">›</span>
+    </div>
+    <div class="care-item" onclick="openCareGuide('Repotting Guide')">
+      <div class="ci-left">
+        <div class="ci-ic">🪴</div>
+        <div class="ci-text">
+          <h4>Repotting Guide</h4>
+          <p>Signs your plant needs a new pot.</p>
+        </div>
+      </div>
+      <span class="ci-arrow">›</span>
+    </div>
+    <div class="care-item" onclick="openCareGuide('Pest Control')">
+      <div class="ci-left">
+        <div class="ci-ic">🐛</div>
+        <div class="ci-text">
+          <h4>Pest Control</h4>
+          <p>Identify and treat common plant pests.</p>
+        </div>
+      </div>
+      <span class="ci-arrow">›</span>
+    </div>
+    <div class="care-item" onclick="openCareGuide('Pruning Guide')">
+      <div class="ci-left">
+        <div class="ci-ic">✂️</div>
+        <div class="ci-text">
+          <h4>Pruning Guide</h4>
+          <p>Keep your plants healthy and shaped.</p>
+        </div>
+      </div>
+      <span class="ci-arrow">›</span>
+    </div>
+  </div>
+ 
+  <!-- ── PROFILE SECTION ── -->
+  <div class="app-section scrollable" id="sec-profile">
+    <div class="profile-top">
+      <div class="profile-avatar">
+        <div class="avatar-circle">👤</div>
+        <div>
+          <div class="profile-name" id="profile-name">John Doe</div>
+          <div class="profile-phone">+91 98765 43210</div>
+          <div class="profile-email" id="profile-email">johndoe@gmail.com</div>
+        </div>
+        <button class="edit-btn" onclick="showToast('✏️ Edit profile coming soon!')">✏️</button>
+      </div>
+    </div>
+    <div class="profile-menu-item" onclick="navTo('orders')">
+      <div class="pm-icon">📦</div>
+      <span class="pm-label">My Orders</span>
+      <span class="pm-arrow">›</span>
+    </div>
+    <div class="profile-menu-item" onclick="navTo('wishlist')">
+      <div class="pm-icon">❤️</div>
+      <span class="pm-label">My Wishlist</span>
+      <span class="pm-arrow">›</span>
+    </div>
+    <div class="profile-menu-item" onclick="showToast('📍 Manage addresses coming soon!')">
+      <div class="pm-icon">📍</div>
+      <span class="pm-label">My Addresses</span>
+      <span class="pm-arrow">›</span>
+    </div>
+    <div class="profile-menu-item" onclick="showToast('💳 Payment methods coming soon!')">
+      <div class="pm-icon">💳</div>
+      <span class="pm-label">Payment Methods</span>
+      <span class="pm-arrow">›</span>
+    </div>
+    <div class="profile-menu-item" onclick="navTo('care')">
+      <div class="pm-icon">🌿</div>
+      <span class="pm-label">Plant Care Reminders</span>
+      <span class="pm-arrow">›</span>
+    </div>
+    <div class="profile-menu-item" onclick="showToast('⚙️ Settings coming soon!')">
+      <div class="pm-icon">⚙️</div>
+      <span class="pm-label">Settings</span>
+      <span class="pm-arrow">›</span>
+    </div>
+    <div class="profile-menu-item" onclick="showToast('❓ Help & Support coming soon!')">
+      <div class="pm-icon">❓</div>
+      <span class="pm-label">Help & Support</span>
+      <span class="pm-arrow">›</span>
+    </div>
+    <div class="profile-menu-item" onclick="showToast('ℹ️ About Plantify v1.0')">
+      <div class="pm-icon">ℹ️</div>
+      <span class="pm-label">About Us</span>
+      <span class="pm-arrow">›</span>
+    </div>
+    <div class="profile-menu-item logout-item" onclick="doLogout()">
+      <div class="pm-icon" style="background:#fdecea;border-color:#f5c6c2;">🚪</div>
+      <span class="pm-label">Logout</span>
+      <span class="pm-arrow">›</span>
+    </div>
+  </div>
+ 
+  <!-- ── CART SECTION ── -->
+  <div class="app-section scrollable" id="sec-cart">
+    <div class="cart-header">
+      <h1>My Cart</h1>
+      <p id="cart-item-count">3 Items</p>
+    </div>
+    <div id="cart-list" style="padding-top:10px;"></div>
+    <div class="coupon-row" onclick="showToast('🏷️ Coupon PLANT10 applied! −₹150')">
+      <span>🏷️ Apply Coupon</span>
+      <span style="font-size:18px;color:var(--text-light);">›</span>
+    </div>
+    <div class="cart-summary">
+      <div class="cs-row"><span>Subtotal</span><span id="cart-sub">₹1,447</span></div>
+      <div class="cs-row"><span>Delivery Charges</span><span>₹40</span></div>
+      <div class="cs-row"><span>Discount</span><span class="cs-discount">−₹150</span></div>
+      <div class="cs-row total"><span>Total Amount</span><span id="cart-total">₹1,337</span></div>
+    </div>
+    <div class="cart-checkout-btn">
+      <button class="btn-green" onclick="navTo('checkout')">Proceed to Checkout →</button>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+ 
+  <!-- ── OFFERS SECTION ── -->
+  <div class="app-section scrollable" id="sec-offers">
+    <div class="offers-header">
+      <h1>🏷️ Exclusive Offers</h1>
+      <p style="color:rgba(255,255,255,.7);font-size:13px;margin-top:3px;">Save big on your green journey</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-banner">
+        <div class="offer-pct">20<span>%</span></div>
+        <div class="offer-info">
+          <h4>Weekend Plant Sale</h4>
+          <p>On all indoor plants this weekend</p>
+        </div>
+      </div>
+      <div class="offer-code-row">
+        <span class="offer-code">PLANT20</span>
+        <span class="copy-btn" onclick="showToast('✅ Code PLANT20 copied!')">Copy Code</span>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-banner" style="background:linear-gradient(120deg,#fff8e1,#fffde7);">
+        <div class="offer-pct" style="color:#e07a1a;">15<span>%</span></div>
+        <div class="offer-info">
+          <h4>First Order Offer</h4>
+          <p>Use on your very first purchase</p>
+        </div>
+      </div>
+      <div class="offer-code-row" style="background:#fff8e1;">
+        <span class="offer-code" style="color:#e07a1a;">FIRSTGREEN</span>
+        <span class="copy-btn" onclick="showToast('✅ Code FIRSTGREEN copied!')">Copy Code</span>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-banner" style="background:linear-gradient(120deg,#e8eaf6,#ede7f6);">
+        <div class="offer-pct" style="color:#4527a0;">₹150<span style="font-size:13px;"> OFF</span></div>
+        <div class="offer-info">
+          <h4>Pots & Planters</h4>
+          <p>Flat ₹150 off on orders above ₹999</p>
+        </div>
+      </div>
+      <div class="offer-code-row" style="background:#ede7f6;">
+        <span class="offer-code" style="color:#4527a0;">POT150</span>
+        <span class="copy-btn" onclick="showToast('✅ Code POT150 copied!')">Copy Code</span>
+      </div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-banner" style="background:linear-gradient(120deg,#fce4ec,#fde8ef);">
+        <div class="offer-pct" style="color:#880e4f;">30<span>%</span></div>
+        <div class="offer-info">
+          <h4>Seeds Bundle</h4>
+          <p>Buy 3 get 30% off on all seeds</p>
+        </div>
+      </div>
+      <div class="offer-code-row" style="background:#fce4ec;">
+        <span class="offer-code" style="color:#880e4f;">SEED30</span>
+        <span class="copy-btn" onclick="showToast('✅ Code SEED30 copied!')">Copy Code</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ── BOTTOM NAVIGATION ── -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="navTo('home')">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </div>
+    <div class="nav-item" id="nav-categories" onclick="navTo('categories')">
+      <span class="nav-icon">🗂️</span>
+      <span>Categories</span>
+    </div>
+    <div class="nav-item" id="nav-wishlist" onclick="navTo('wishlist')">
+      <span class="nav-icon">❤️</span>
+      <span>Wishlist</span>
+      <div class="nav-dot"></div>
+    </div>
+    <div class="nav-item" id="nav-orders" onclick="navTo('orders')">
+      <span class="nav-icon">📦</span>
+      <span>Orders</span>
+    </div>
+    <div class="nav-item" id="nav-profile" onclick="navTo('profile')">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </div>
+  </nav>
+</div>
+ 
+<!-- ── MODAL SHEET ── -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-title">Guide</div>
+    <div id="modal-body" style="color:var(--text-mid);font-size:14px;line-height:1.7;"></div>
+    <button class="btn-green" style="margin-top:20px;" onclick="closeModal({target:document.getElementById('modal')})">Got it! 🌿</button>
+  </div>
+</div>
+ 
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+ 
+<script>
+// ── DATA ──────────────────────────────────────────
+const PRODUCTS = [
+  {id:0, name:'Snake Plant', emoji:'🪴', price:'₹499', mrp:'₹699', off:'28% OFF', rating:'4.6', rcount:'(214)', desc:'Snake Plants are virtually indestructible and perfect for beginners. They thrive in low light and require minimal watering.', cat:'Indoor Plant'},
+  {id:1, name:'Peace Lily', emoji:'🌸', price:'₹549', mrp:'₹699', off:'21% OFF', rating:'4.7', rcount:'(189)', desc:'Peace Lily is a beautiful flowering houseplant that purifies air and thrives in low to medium light conditions.', cat:'Indoor Plant'},
+  {id:2, name:'Aloe Vera', emoji:'🌿', price:'₹399', mrp:'₹499', off:'20% OFF', rating:'4.5', rcount:'(312)', desc:'Aloe Vera is a succulent plant with medicinal properties. Great for skin care and easy to grow on a windowsill.', cat:'Medicinal Plant'},
+  {id:3, name:'Monstera Deliciosa', emoji:'🍃', price:'₹799', mrp:'₹999', off:'20% OFF', rating:'4.8', rcount:'(128)', desc:'Monstera is a tropical plant known for its stunning leaves and easy maintenance. Perfect for indoor spaces.', cat:'Indoor Plant'},
+  {id:4, name:'Fiddle Leaf Fig', emoji:'🌴', price:'₹1,299', mrp:'₹1,599', off:'19% OFF', rating:'4.9', rcount:'(97)', desc:'The Fiddle Leaf Fig is an architectural beauty with large, violin-shaped leaves. A statement plant for any room.', cat:'Indoor Plant'},
+  {id:5, name:'Rubber Plant', emoji:'🌳', price:'₹699', mrp:'₹899', off:'22% OFF', rating:'4.6', rcount:'(156)', desc:'Rubber Plants have glossy, deep-green leaves and grow rapidly. They are excellent air purifiers and easy to care for.', cat:'Indoor Plant'},
+  {id:6, name:'Jade Plant', emoji:'🍀', price:'₹499', mrp:'₹649', off:'23% OFF', rating:'4.4', rcount:'(203)', desc:'Jade Plant is a succulent with thick, oval-shaped leaves. Often considered a good luck plant, it is easy to maintain.', cat:'Succulent'},
+  {id:7, name:'Areca Palm', emoji:'🌾', price:'₹799', mrp:'₹999', off:'20% OFF', rating:'4.7', rcount:'(168)', desc:'Areca Palm brings a tropical vibe to any space and is one of the best air-humidifying plants available.', cat:'Indoor Plant'},
+];
+ 
+const ORDERS_DATA = [
+  {id:'#PL12345', name:'Monstera Deliciosa', emoji:'🍃', price:'₹799', date:'Ordered on 20 May 2024', status:'Delivered'},
+  {id:'#PL12346', name:'Peace Lily', emoji:'🌸', price:'₹549', date:'Ordered on 18 May 2024', status:'Shipped'},
+  {id:'#PL12347', name:'Snake Plant', emoji:'🪴', price:'₹499', date:'Ordered on 15 May 2024', status:'Processing'},
+];
+ 
+const CARE_GUIDES = {
+  'Watering Guide': 'Water your plants based on their specific needs. Most indoor plants prefer to dry slightly between waterings. Check the top inch of soil — if dry, it\'s time to water. Overwatering is the #1 cause of plant death. Use room-temperature water and ensure good drainage. During winter, reduce watering frequency by about 30%.',
+  'Light Guide': 'Most indoor plants prefer bright indirect light. Place them 1–3 feet from a south or east-facing window. Direct sunlight can scorch leaves, while too little light causes etiolation (stretching). Low-light plants like Pothos and ZZ Plants can survive with minimal sunlight. Rotate plants quarterly for even growth.',
+  'Fertilizer Guide': 'Feed your plants during the growing season (spring and summer) every 2–4 weeks using a balanced liquid fertilizer. Reduce or stop fertilizing in fall and winter when plant growth slows. Over-fertilizing can burn roots — always dilute to half strength. Slow-release granular fertilizers can be applied every 2–3 months.',
+  'Repotting Guide': 'Repot when roots grow out of drainage holes, or the plant dries out very quickly after watering. Choose a pot 2 inches larger than the current one. Use fresh, well-draining potting mix. The best time to repot is spring. Water lightly after repotting and keep the plant in indirect light for 1–2 weeks to recover.',
+  'Pest Control': 'Common pests include spider mites, fungus gnats, mealybugs, and scale insects. Inspect leaves regularly, especially undersides. Treat with neem oil spray or insecticidal soap. Quarantine new plants for 2 weeks before adding to your collection. Sticky traps help catch flying pests like fungus gnats. Keep leaves clean by wiping with a damp cloth.',
+  'Pruning Guide': 'Prune dead or yellowing leaves with clean, sharp scissors or pruning shears. Cutting just above a leaf node encourages bushier growth. Pinch growing tips on trailing plants to promote fullness. Prune in spring for best results. Sterilize tools between plants to prevent disease spread. Remove spent flowers on flowering plants to encourage more blooms.',
+};
+ 
+// ── STATE ─────────────────────────────────────────
+let state = {
+  user: {name:'John Doe', email:'johndoe@gmail.com'},
+  cart: [
+    {id:0, name:'Snake Plant', emoji:'🪴', price:499, qty:1},
+    {id:1, name:'Peace Lily', emoji:'🌸', price:549, qty:1},
+    {id:2, name:'Aloe Vera', emoji:'🌿', price:399, qty:1},
+  ],
+  wishlist: [
+    {id:4, name:'Fiddle Leaf Fig', emoji:'🌴', price:'₹1,299'},
+    {id:5, name:'Rubber Plant', emoji:'🌳', price:'₹699'},
+    {id:6, name:'Jade Plant', emoji:'🍀', price:'₹499'},
+    {id:7, name:'Areca Palm', emoji:'🌾', price:'₹799'},
+  ],
+  orders: [...ORDERS_DATA],
+  currentSection: 'home',
+  prevSection: 'home',
+  currentProduct: 3,
+  prodQty: 1,
+  prodPot: 'White',
+};
+ 
+// ── NAVIGATION ────────────────────────────────────
+const NAV_SECTIONS = ['home','categories','wishlist','orders','profile'];
+ 
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+}
+ 
+function navTo(section) {
+  if (section === state.currentSection && !['product','care','checkout','offers'].includes(section)) return;
+  state.prevSection = state.currentSection;
+  state.currentSection = section;
+  // Hide all sections
+  document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
+  // Show target
+  const el = document.getElementById('sec-' + section);
+  if (el) {
+    el.classList.add('active');
+    el.scrollTop = 0;
+  }
+  // Update bottom nav
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navMap = {home:'nav-home', categories:'nav-categories', wishlist:'nav-wishlist', orders:'nav-orders', profile:'nav-profile'};
+  if (navMap[section]) document.getElementById(navMap[section]).classList.add('active');
+  // Refresh dynamic sections
+  if (section === 'wishlist') renderWishlist();
+  if (section === 'orders') renderOrders('All');
+  if (section === 'cart') renderCart();
+  if (section === 'checkout') renderCheckout();
+  if (section === 'profile') renderProfile();
+}
+ 
+function goBack() {
+  navTo(state.prevSection || 'home');
+}
+ 
+// ── AUTH ──────────────────────────────────────────
+function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const pass = document.getElementById('reg-pass').value.trim();
+  if (!name || !email || !phone || !pass) { showToastGlobal('⚠️ Please fill all fields'); return; }
+  if (!email.includes('@')) { showToastGlobal('⚠️ Enter a valid email'); return; }
+  if (pass.length < 4) { showToastGlobal('⚠️ Password too short'); return; }
+  state.user = {name, email, phone};
+  showToastGlobal('🎉 Account created! Please login.');
+  setTimeout(goLogin, 800);
+}
+ 
+function goLogin() {
+  showPage('login');
+  // Pre-fill email if registered
+  if (state.user.email) document.getElementById('login-email').value = state.user.email;
+}
+ 
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value.trim();
+  if (!email || !pass) { showToastOnLogin('⚠️ Enter email and password'); return; }
+  if (!email.includes('@')) { showToastOnLogin('⚠️ Invalid email address'); return; }
+  if (pass.length < 1) { showToastOnLogin('⚠️ Enter your password'); return; }
+  // Save user info from email
+  state.user.email = email;
+  if (!state.user.name || state.user.name === 'John Doe') {
+    state.user.name = email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+  renderProfile();
+  showPage('app');
+  navTo('home');
+}
+ 
+function goRegister() { showPage('splash'); }
+ 
+function doLogout() {
+  if (confirm('Are you sure you want to logout?')) {
+    showPage('splash');
+    document.getElementById('reg-name').value = '';
+    document.getElementById('reg-email').value = '';
+    document.getElementById('reg-phone').value = '';
+    document.getElementById('reg-pass').value = '';
+  }
+}
+ 
+// ── PRODUCT ───────────────────────────────────────
+function openProduct(id) {
+  const p = PRODUCTS[id];
+  state.currentProduct = id;
+  state.prodQty = 1;
+  document.getElementById('prod-title').textContent = p.name;
+  document.getElementById('prod-image').textContent = p.emoji;
+  document.getElementById('prod-price').textContent = p.price;
+  document.getElementById('prod-mrp').textContent = p.mrp;
+  document.getElementById('prod-off').textContent = p.off;
+  document.getElementById('prod-rating').textContent = p.rating;
+  document.getElementById('prod-rcount').textContent = p.rcount;
+  document.getElementById('prod-desc').textContent = p.desc;
+  document.getElementById('prod-category').textContent = p.cat;
+  document.getElementById('prod-qty').textContent = 1;
+  // Check wishlist
+  const inWL = state.wishlist.some(w => w.id === id);
+  document.getElementById('prod-wish-btn').textContent = inWL ? '❤️' : '🤍';
+  // Reset pots
+  document.querySelectorAll('.pot-opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.pot-opt')[0].classList.add('selected');
+  state.prodPot = 'White';
+  navTo('product');
+}
+ 
+function changeQty(d) {
+  state.prodQty = Math.max(1, state.prodQty + d);
+  document.getElementById('prod-qty').textContent = state.prodQty;
+}
+ 
+function selectPot(el) {
+  document.querySelectorAll('.pot-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  state.prodPot = el.textContent;
+}
+ 
+function addToCart() {
+  const p = PRODUCTS[state.currentProduct];
+  const priceNum = parseInt(p.price.replace(/[₹,]/g,''));
+  const existing = state.cart.find(c => c.id === p.id);
+  if (existing) {
+    existing.qty += state.prodQty;
+  } else {
+    state.cart.push({id: p.id, name: p.name, emoji: p.emoji, price: priceNum, qty: state.prodQty});
+  }
+  updateCartBadge();
+  showToast('🛒 Added to cart!');
+}
+ 
+function buyNow() {
+  addToCart();
+  setTimeout(() => navTo('checkout'), 400);
+}
+ 
+function toggleWishFromProd() {
+  const id = state.currentProduct;
+  const p = PRODUCTS[id];
+  const idx = state.wishlist.findIndex(w => w.id === id);
+  if (idx >= 0) {
+    state.wishlist.splice(idx, 1);
+    document.getElementById('prod-wish-btn').textContent = '🤍';
+    showToast('💔 Removed from wishlist');
+  } else {
+    state.wishlist.push({id: p.id, name: p.name, emoji: p.emoji, price: p.price});
+    document.getElementById('prod-wish-btn').textContent = '❤️';
+    showToast('❤️ Added to wishlist!');
+  }
+  updateWishBadge();
+}
+ 
+function openCatProducts(cat) {
+  // open first matching product
+  const idx = PRODUCTS.findIndex(p => p.cat.toLowerCase().includes(cat.split(' ')[0].toLowerCase()) || cat.toLowerCase().includes('plant'));
+  openProduct(idx >= 0 ? idx : 0);
+}
+ 
+// ── CART ──────────────────────────────────────────
+function renderCart() {
+  const list = document.getElementById('cart-list');
+  if (state.cart.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">🛒</div><h3>Your cart is empty</h3><p>Add some plants to get started!</p></div>';
+    document.getElementById('cart-item-count').textContent = '0 Items';
+    document.getElementById('cart-sub').textContent = '₹0';
+    document.getElementById('cart-total').textContent = '₹40';
+    return;
+  }
+  list.innerHTML = state.cart.map((item,i) => `
+    <div class="cart-item">
+      <div class="ci-emoji">${item.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">₹${(item.price).toLocaleString('en-IN')}</div>
+        <div class="ci-qty">
+          <div class="ci-qty-btn" onclick="cartQty(${i},-1)">−</div>
+          <span class="ci-qty-num">${item.qty}</span>
+          <div class="ci-qty-btn" onclick="cartQty(${i},1)">+</div>
+        </div>
+      </div>
+      <div class="ci-delete" onclick="removeFromCart(${i})">🗑️</div>
+    </div>
+  `).join('');
+  const sub = state.cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const total = sub + 40 - 150;
+  document.getElementById('cart-item-count').textContent = state.cart.length + ' Item' + (state.cart.length > 1 ? 's' : '');
+  document.getElementById('cart-sub').textContent = '₹' + sub.toLocaleString('en-IN');
+  document.getElementById('cart-total').textContent = '₹' + Math.max(total, 40).toLocaleString('en-IN');
+  updateCartBadge();
+}
+ 
+function cartQty(idx, d) {
+  state.cart[idx].qty = Math.max(1, state.cart[idx].qty + d);
+  renderCart();
+}
+ 
+function removeFromCart(idx) {
+  state.cart.splice(idx, 1);
+  renderCart();
+  updateCartBadge();
+  showToast('🗑️ Removed from cart');
+}
+ 
+function updateCartBadge() {
+  const count = state.cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cart-badge').textContent = count;
+  document.getElementById('cart-badge').style.display = count > 0 ? 'flex' : 'none';
+}
+ 
+// ── CHECKOUT ──────────────────────────────────────
+function renderCheckout() {
+  const sub = state.cart.reduce((s,i) => s + i.price * i.qty, 0) || 1447;
+  const total = sub + 40 - 150;
+  document.getElementById('co-sub').textContent = '₹' + sub.toLocaleString('en-IN');
+  document.getElementById('co-total').textContent = '₹' + Math.max(total,40).toLocaleString('en-IN');
+  document.getElementById('co-user-name').textContent = state.user.name;
+}
+ 
+function selectPay(el) {
+  document.querySelectorAll('.pay-radio').forEach(r => r.classList.remove('selected'));
+  el.querySelector('.pay-radio').classList.add('selected');
+}
+ 
+function placeOrder() {
+  // Add to orders
+  const newOrder = {
+    id: '#PL' + Math.floor(10000 + Math.random() * 90000),
+    name: state.cart[0] ? state.cart[0].name : 'Order',
+    emoji: state.cart[0] ? state.cart[0].emoji : '📦',
+    price: '₹' + (state.cart.reduce((s,i) => s + i.price*i.qty, 0) + 40 - 150).toLocaleString('en-IN'),
+    date: 'Ordered on ' + new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),
+    status: 'Processing'
+  };
+  state.orders.unshift(newOrder);
+  state.cart = [];
+  updateCartBadge();
+  showToast('🎉 Order placed successfully!');
+  setTimeout(() => navTo('orders'), 900);
+}
+ 
+// ── WISHLIST ──────────────────────────────────────
+function renderWishlist() {
+  const list = document.getElementById('wl-list');
+  document.getElementById('wl-count').textContent = state.wishlist.length + ' item' + (state.wishlist.length !== 1 ? 's' : '') + ' saved';
+  if (state.wishlist.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">💚</div><h3>Wishlist is empty</h3><p>Save plants you love for later!</p></div>';
+    return;
+  }
+  list.innerHTML = state.wishlist.map((w,i) => `
+    <div class="wl-item" onclick="openProduct(${w.id})">
+      <div class="wl-emoji">${w.emoji}</div>
+      <div class="wl-info">
+        <div class="wl-name">${w.name}</div>
+        <div class="wl-price">${w.price}</div>
+      </div>
+      <div class="wl-heart" onclick="event.stopPropagation();removeFromWishlist(${i})">❤️</div>
+    </div>
+  `).join('');
+  updateWishBadge();
+}
+ 
+function removeFromWishlist(idx) {
+  state.wishlist.splice(idx, 1);
+  renderWishlist();
+  showToast('💔 Removed from wishlist');
+  updateWishBadge();
+}
+ 
+function updateWishBadge() {
+  const wlNav = document.getElementById('nav-wishlist');
+  if (state.wishlist.length > 0) wlNav.classList.add('has-badge');
+  else wlNav.classList.remove('has-badge');
+}
+ 
+// ── ORDERS ────────────────────────────────────────
+function renderOrders(filter) {
+  const list = document.getElementById('orders-list');
+  const filtered = filter === 'All' ? state.orders : state.orders.filter(o => o.status === filter);
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">📦</div><h3>No orders found</h3><p>Your ' + filter.toLowerCase() + ' orders will appear here.</p></div>';
+    return;
+  }
+  const statusClass = {Delivered:'status-delivered', Shipped:'status-shipped', Processing:'status-processing', Cancelled:'status-processing'};
+  list.innerHTML = filtered.map(o => `
+    <div class="order-card" onclick="showToast('📦 Order ${o.id} — ${o.status}')">
+      <div class="oc-emoji">${o.emoji}</div>
+      <div class="oc-info">
+        <div class="oc-id">Order ${o.id}</div>
+        <div class="oc-name">${o.name}</div>
+        <div class="oc-price">${o.price}</div>
+        <div class="oc-date">${o.date}</div>
+      </div>
+      <span class="oc-status ${statusClass[o.status] || ''}">${o.status}</span>
+    </div>
+  `).join('');
+}
+ 
+function filterOrders(f, tab) {
+  document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  renderOrders(f);
+}
+ 
+// ── PROFILE ───────────────────────────────────────
+function renderProfile() {
+  document.getElementById('profile-name').textContent = state.user.name || 'Green Lover';
+  document.getElementById('profile-email').textContent = state.user.email || '';
+}
+ 
+// ── CARE GUIDES ───────────────────────────────────
+function openCareGuide(name) {
+  document.getElementById('modal-title').textContent = name;
+  document.getElementById('modal-body').textContent = CARE_GUIDES[name] || '';
+  document.getElementById('modal').classList.add('open');
+}
+ 
+function closeModal(e) {
+  if (e.target === document.getElementById('modal') || e.target.classList.contains('btn-green')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+ 
+// ── TOAST ─────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+ 
+function showToastGlobal(msg) {
+  // Works outside app page
+  let t = document.createElement('div');
+  t.className = 'toast show';
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--green-dark);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;z-index:9999;font-family:var(--font-body);';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2500);
+}
+ 
+function showToastOnLogin(msg) {
+  let t = document.createElement('div');
+  t.className = 'toast show';
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#c0392b;color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;z-index:9999;font-family:var(--font-body);';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2500);
+}
+ 
+// ── INIT ──────────────────────────────────────────
+(function init() {
+  updateCartBadge();
+  updateWishBadge();
+})();
+</script>
 </body>
-
 </html>
+ 
